@@ -1,0 +1,195 @@
+/* /services: ink opening (About's), paper service cards, ink layers, paper process, ink close. */
+
+/* Seven services: cards on the panel colour, three across, each ending in its proof and its button. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-card);
+  background: var(--panel);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--porcelain);
+}
+/* The eighth card, everything at once: on ink. */
+.all {
+  --body: #0b0b0d;
+  --panel: #121216;
+  --porcelain: #ece9e2;
+  --grey: #a9a59d;
+  --hair: rgba(236, 233, 226, 0.14);
+  --accent: #d9a441;
+  background: var(--panel);
+  color: var(--porcelain);
+}
+.card > :global(.mono) {
+  color: var(--grey);
+}
+.card h3 {
+  font-size: clamp(1.5rem, 1rem + 0.8vw, 1.875rem);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.label {
+  font-size: var(--body-size);
+  line-height: 1.5;
+  color: var(--grey);
+}
+.uses {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+.uses > :global(.mono) {
+  color: var(--grey);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-pill);
+  font-size: 13px;
+}
+.chips li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--grey);
+}
+.proof b {
+  font-weight: 500;
+  color: var(--porcelain);
+}
+.proof:hover b {
+  text-decoration: underline;
+}
+.cta {
+  min-height: 44px;
+}
+
+/* The seven layers, crown to root: a coloured dot, the name, what it covers and its tools. */
+.layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gutter);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--hair);
+}
+.layers li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 6px 14px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.dot {
+  grid-row: 1 / span 3;
+  width: 11px;
+  height: 11px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 14px 1px var(--c);
+}
+.layers h3 {
+  font-size: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 400;
+}
+.layers p {
+  line-height: 1.5;
+  color: var(--grey);
+}
+.layers .tech {
+  color: var(--porcelain);
+  opacity: 0.8;
+}
+
+.processLede {
+  max-width: 40em;
+  margin-top: 20px;
+  font-size: var(--lead);
+  line-height: 1.45;
+  color: var(--grey);
+}
+.steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.steps p {
+  line-height: 1.5;
+  color: var(--grey);
+}
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.terms li {
+  padding: 8px 14px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+}
+
+@media (max-width: 1279px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .cards,
+  .layers,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    padding: 22px;
+  }
+  .steps {
+    row-gap: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}

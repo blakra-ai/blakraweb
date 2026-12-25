@@ -1,83 +1,163 @@
+/*
+ * The end card, on ink: framed like the hero and contact windows (24 px inset), so the page closes
+ * the way it opened. The orbit and the full-width name are drawing, not text: aria-hidden.
+ */
 .footer {
+  --grey: #a9a59d;
+  /* The language links read the paper's legacy names. */
+  --ink: var(--porcelain);
+  --ink-2: var(--grey);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: grid;
-  gap: clamp(2rem, 4vw, 3rem);
-  padding: clamp(2.5rem, 4vw, 3.5rem) var(--margin) 1.5rem;
-  border-top: var(--hairline);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  margin: var(--inset, 24px);
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 40px) 1.5rem;
+  border-radius: var(--r-window, 24px);
+  background: var(--body);
+  color: var(--porcelain);
 }
-/* The footer follows the contact window at once: no end-card screen (art pass v1, the dead space). */
 
-.top {
+/* The black hole's orbit: three rings, low on the right, turning slowly. */
+.orbit {
+  position: absolute;
+  z-index: -1;
+  right: -12%;
+  bottom: -38%;
+  width: min(110vw, 1100px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #000 44%, rgba(var(--accent-rgb), 0.22) 46%, rgba(var(--accent-rgb), 0.06) 60%, transparent 72%);
+}
+.orbit i {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  animation: turn 60s linear infinite;
+}
+.orbit i:nth-child(2) {
+  inset: 4%;
+  border-style: dashed;
+  border-color: rgba(var(--accent-rgb), 0.18);
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+.orbit i:nth-child(3) {
+  inset: 24%;
+  border-color: rgba(var(--accent-rgb), 0.45);
+  border-top-color: transparent;
+  animation-duration: 40s;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+:global(html.motion-off) .orbit i {
+  animation: none;
+}
+
+/* The brand line and the address, large. */
+.cta {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
-  gap: 1.5rem 3rem;
+  gap: 24px 48px;
 }
-.line {
-  max-width: 22ch;
-  font-size: var(--step-2);
-  font-weight: 500;
+.ctaTitle {
+  max-width: 12em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 1rem + 4vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  text-wrap: balance;
 }
 .email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--step-1);
-  border-bottom: var(--hairline);
-  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--hair);
   transition: border-color 0.3s;
 }
 .email:hover {
-  border-color: var(--ink);
+  border-color: var(--porcelain);
+}
+
+/* The site's map: four columns, then the hiring line. */
+.map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px var(--gutter);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--hair);
+}
+.group {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.group > :global(.mono) {
+  color: var(--grey);
+}
+.group ul {
+  display: grid;
+  gap: 2px;
+}
+/* At least 24 px tall: standalone links (WCAG 2.5.8). */
+.group a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--step-0, 1rem);
+  transition: color 0.3s, translate 0.3s;
+}
+.group a:hover {
+  color: var(--accent);
+  translate: 4px 0;
 }
 .join {
-  margin-top: calc(-0.5 * clamp(2rem, 4vw, 3rem));
+  grid-column: 1 / -1;
   font-size: var(--step--1);
-  color: var(--ink-2);
+  color: var(--grey);
 }
 .join a {
-  color: var(--ink);
-  border-bottom: var(--hairline);
+  color: var(--porcelain);
+  border-bottom: 1px solid var(--hair);
+}
+
+/* The name, as wide as the window. */
+.word {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 40px);
+  color: var(--porcelain);
+}
+.wordMark {
+  flex: none;
+  width: clamp(48px, 11vw, 170px);
+  height: auto;
+}
+.wordType {
+  flex: 1;
+  width: 100%;
+  height: auto;
 }
 
 .bottom {
-  display: grid;
-  grid-template-columns: 1fr auto auto auto;
-  align-items: end;
-  gap: 1rem 2.5rem;
-}
-/* The official logo, symbol and lettering, in ink. */
-.word {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ink);
-}
-.wordMark {
-  width: 34px;
-  height: 27px;
-  flex: none;
-}
-.wordType {
-  width: 92px;
-  height: 8.3px;
-  flex: none;
-}
-.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  font-size: var(--step--1);
-}
-/* At least 24 px tall: standalone links, not text inside a sentence (WCAG 2.5.8). */
-.links a {
-  display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  color: var(--ink-2);
-  transition: color 0.3s;
-}
-.links a:hover {
-  color: var(--ink);
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hair);
 }
 .end {
   display: flex;
@@ -86,34 +166,63 @@
   gap: 0.75rem 1.5rem;
 }
 .motion {
+  min-height: 32px;
   padding: 0.35rem 0.8rem;
-  border: var(--hairline);
+  border: 1px solid var(--hair);
   border-radius: var(--r-pill);
   background: transparent;
   font-size: var(--step--1);
-  color: var(--ink-2);
+  color: var(--grey);
   cursor: pointer;
   transition: color 0.3s, border-color 0.3s;
 }
 .motion span {
-  color: var(--ink);
+  color: var(--porcelain);
 }
 .motion:hover {
-  color: var(--ink);
-  border-color: var(--ink-2);
+  color: var(--porcelain);
+  border-color: var(--grey);
+}
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: var(--step--1);
+  color: var(--grey);
+}
+.top:hover {
+  color: var(--porcelain);
 }
 .legal {
   font-size: var(--step--1);
-  color: var(--ink-2);
+  color: var(--grey);
 }
 
-@media (max-width: 1099px) {
-  .bottom {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 899px) {
+  .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 699px) {
+@media (max-width: 767px) {
+  .footer {
+    margin: 12px;
+  }
+  .orbit {
+    right: -60%;
+    bottom: -20%;
+    width: 160vw;
+  }
   .bottom {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit i {
+    animation: none;
+  }
+  .group a:hover {
+    translate: none;
   }
 }

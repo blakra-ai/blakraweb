@@ -14,6 +14,8 @@ export const fr: Dict = {
     legalDescription: 'Qui édite blakra.us : BLAKRA LLC, son adresse et comment la joindre.',
     aboutTitle: 'À propos de BLAKRA — Pôles, engagements, secteurs et FAQ',
     aboutDescription: 'BLAKRA LLC, fondée en 2024 : cinq pôles, un seul contrat et une équipe responsable. Nos engagements, notre façon de travailler, les secteurs servis et les réponses aux questions fréquentes.',
+    servicesTitle: 'Services : logiciels métier, applications et IA — BLAKRA',
+    servicesDescription: 'Ce que BLAKRA construit : back-offices, boutiques en ligne, assistants IA, IA sur vos propres données, applications mobiles, systèmes d’entrepôt et bots. Un prix fixe pour le premier système, et le code vous appartient.',
     notFoundTitle: 'Page introuvable — BLAKRA',
     ogAlt: 'BLAKRA : du logiciel qui a de la gravité.',
   },
@@ -21,7 +23,7 @@ export const fr: Dict = {
   ui: {
     skip: 'Aller au contenu',
     home: 'accueil',
-    nav: { work: 'Réalisations', engine: 'Expertises', products: 'Produits', people: 'Équipe', about: 'À propos' },
+    nav: { work: 'Réalisations', engine: 'Expertises', products: 'Produits', people: 'Équipe', services: 'Services', about: 'À propos' },
     crumbs: { label: 'Fil d’Ariane', home: 'Accueil' },
     cta: 'Lancer un projet',
     pauseMotion: 'Mettre les animations en pause',
@@ -384,7 +386,25 @@ export const fr: Dict = {
       contact: 'Décrivez le projet en une phrase. Nous nous occupons de la suite.',
     },
   },
-  footer: { line: 'Du logiciel qui a de la gravité.', investors: 'Financeurs et acquéreurs', privacy: 'Confidentialité', legal: 'Mentions légales', join: 'Nous recrutons des spécialistes :' },
+  footer: { line: 'Du logiciel qui a de la gravité.', investors: 'Financeurs et acquéreurs', privacy: 'Confidentialité', legal: 'Mentions légales', join: 'Nous recrutons des spécialistes :', explore: 'Explorer', company: 'Entreprise', follow: 'Suivre', legalGroup: 'Informations légales', backToTop: 'Haut de page' },
+
+  proof: {
+    eyebrow: 'Ce que disent nos clients',
+    title: 'Avec leurs mots.',
+    placeholder: 'Emplacement : une vraie citation client, approuvée, viendra ici',
+    photo: 'Emplacement photo',
+  },
+
+  services: {
+    eyebrow: 'Services',
+    title: 'Ce que nous construisons, et ce qu’il faut pour y arriver.',
+    lede: 'Sept types de systèmes, chacun conçu, construit et exploité par une seule équipe, de la base de données à l’écran, IA comprise. Trouvez celui qui ressemble le plus au vôtre : chaque projet commence par un premier échange gratuit et un prix fixe.',
+    needsTitle: 'Ce que nous construisons',
+    layersTitle: 'Les sept couches derrière chaque système',
+    layersLede: 'Chaque service combine autrement les mêmes sept couches. Nous les couvrons toutes, pour que rien ne se perde entre prestataires.',
+    processTitle: 'Le déroulement d’un projet',
+    cta: 'Lancer un projet',
+  },
 
   investors: {
     eyebrow: 'Nos produits',
@@ -425,6 +445,9 @@ export const fr: Dict = {
       { heading: 'Modifications', text: 'Si l’usage que nous faisons de vos données change, nous mettons à jour cette page et la date ci-dessous.' },
     ],
     questions: 'Questions :',
+    collectMeasured: 'Ce que vous saisissez dans le formulaire de contact (l’objet de votre demande, un nom ou une entreprise, une adresse e-mail et votre message), ainsi que l’heure d’envoi et la langue de la page, pour vous répondre dans cette langue. Le formulaire vérifie aussi, dans votre navigateur, combien de temps il est resté ouvert et si un champ invisible pour les humains a été rempli ; cela sert seulement à filtrer le spam et n’est pas conservé. Ce site ne dépose aucun cookie et n’utilise aucun outil publicitaire. Pour savoir quelles pages aident les visiteurs, il mesure les visites sans cookies (voir « Mesure du site ») ; ses polices et fichiers sont servis par notre propre serveur. Comme tout serveur web, le nôtre journalise chaque requête (adresse IP, heure, page et navigateur) pour assurer le fonctionnement et la sécurité du site.',
+    measured: { heading: 'Mesure du site', text: 'Nous comptons les visites avec Cloudflare Web Analytics, qui ne dépose aucun cookie et ne vous identifie pas. Nous pouvons aussi enregistrer des cartes de chaleur et des visites anonymes avec Microsoft Clarity en mode sans cookies ; tout ce que vous saisissez dans les champs reste masqué. Tous deux agissent pour notre compte et peuvent traiter des données aux États-Unis. Nous le faisons sur la base de notre intérêt légitime à savoir quelles pages aident les visiteurs (art. 6, par. 1, f du RGPD). Vous pouvez vous y opposer à tout moment en nous écrivant, ou les bloquer avec un bloqueur de contenu.' },
+    crmRecipient: 'Les demandes sont aussi copiées dans notre fichier clients chez HubSpot, qui les traite pour notre compte.',
   },
 
   legal: {

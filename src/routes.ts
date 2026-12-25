@@ -2,7 +2,7 @@ import { stripBase, withBase } from './base'
 import { availableLocales, localeFromPath, locales, type Locale } from './i18n'
 import { workSlugs, type WorkSlug } from './content/work'
 
-export type PageId = 'home' | 'about' | 'investors' | 'privacy' | 'legal' | 'work' | 'notFound'
+export type PageId = 'home' | 'services' | 'about' | 'investors' | 'privacy' | 'legal' | 'work' | 'notFound'
 
 export interface Route {
   id: PageId
@@ -16,7 +16,7 @@ export interface Route {
   slug?: WorkSlug
 }
 
-const pagePaths = { home: '/', about: '/about/', investors: '/investors/', privacy: '/privacy/', legal: '/legal/' } as const
+const pagePaths = { home: '/', services: '/services/', about: '/about/', investors: '/investors/', privacy: '/privacy/', legal: '/legal/' } as const
 type PageWithPath = keyof typeof pagePaths
 
 /** A link to a page, ready for href (with the base). */

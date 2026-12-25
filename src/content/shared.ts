@@ -95,3 +95,16 @@ export const aiTools = {
   open: ['Llama', 'Mistral', 'Qwen', 'Whisper'],
   platforms: ['OpenAI', 'Anthropic Claude', 'Google Gemini', 'Azure', 'AWS', 'Google Cloud'],
 } as const
+
+/**
+ * Client quotes for "What clients say" (src/components/Proof.tsx), word for word and only with the
+ * client's written permission to publish (FACTS.md). Empty, the section is not shown at all; a demo
+ * build (VITE_DEMO_PLACEHOLDERS=1) shows marked empty slots instead. Never write a sample quote here.
+ */
+export interface Testimonial {
+  quote: string
+  /** As the client agreed to be named: a person, a role, or only the kind of company. */
+  name: string
+  role: string
+}
+export const testimonials: readonly Testimonial[] = []

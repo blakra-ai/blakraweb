@@ -80,6 +80,7 @@ export function Header({ route }: { route: Route }) {
     { label: t.ui.nav.engine, href: `${homePath}#stage`, station: '04' },
     { label: t.ui.nav.people, href: `${homePath}#people`, station: '08' },
     { label: t.ui.nav.work, href: `${homePath}#work`, station: '09' },
+    { label: t.ui.nav.services, href: pathFor('services', locale), station: '' },
     { label: t.ui.nav.about, href: pathFor('about', locale), station: '' },
   ]
 

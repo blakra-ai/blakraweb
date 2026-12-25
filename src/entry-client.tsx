@@ -1,7 +1,10 @@
 import { boot } from './boot'
+import { startMeasuring } from './lib/measure'
 
 // The brand loader counts from the first module run, before the app.
 boot()
+// Analytics and heatmaps, only when configured, after load (src/lib/measure.ts).
+startMeasuring()
 
 /*
  * On a phone the first paint comes first: the app's code would hold the main thread while the hero's

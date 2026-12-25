@@ -7,40 +7,72 @@ import { LanguageSwitch } from './LanguageSwitch'
 import { Section } from './Section'
 import s from './Footer.module.css'
 
+/**
+ * The footer as the site's end card, on ink: the brand line and the address set large (every page
+ * already ends in a call to action just above), the site's map in four short columns, then the name itself drawn across the full width with the
+ * black hole's orbit turning slowly behind it (still under reduced motion), and the fine print.
+ */
 export function Footer({ route }: { route: Route }) {
   const { t, locale } = useI18n()
   const { userOff, systemReduced, setUserOff } = useMotion()
+  const home = pathFor('home', locale)
+  const groups = [
+    {
+      title: t.footer.explore,
+      links: [
+        { label: t.ui.nav.services, href: pathFor('services', locale) },
+        { label: t.ui.nav.work, href: `${home}#work` },
+        { label: t.ui.nav.engine, href: `${home}#stage` },
+        { label: t.ui.nav.products, href: `${home}#products` },
+      ],
+    },
+    {
+      title: t.footer.company,
+      links: [
+        { label: t.ui.nav.about, href: pathFor('about', locale) },
+        { label: t.ui.nav.people, href: `${home}#people` },
+        { label: t.footer.investors, href: pathFor('investors', locale) },
+      ],
+    },
+    {
+      title: t.footer.legalGroup,
+      links: [
+        { label: t.footer.privacy, href: pathFor('privacy', locale) },
+        { label: t.footer.legal, href: pathFor('legal', locale) },
+      ],
+    },
+  ]
   return (
-    // On the home page the footer is the film's end card: a screen of its own over the complete system.
-    <Section as="footer" className={s.footer} data-end={route.id === 'home' ? '' : undefined}>
-      <div className={s.top}>
-        <p className={s.line}>{t.footer.line}</p>
+    <Section as="footer" className={`dark ${s.footer}`} data-end={route.id === 'home' ? '' : undefined}>
+      <div className={s.orbit} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+
+      <div className={s.cta}>
+        <p className={s.ctaTitle}>{t.footer.line}</p>
         <a className={s.email} href={`mailto:${company.email}`}>
-          {company.email}
+          {company.email} <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p className={s.join}>
-        {t.footer.join} <a href={`mailto:${company.email}`}>{company.email}</a>
-      </p>
-      <div className={s.bottom}>
-        <p className={s.word} aria-hidden="true">
-          <Mark className={s.wordMark} />
-          <Wordmark className={s.wordType} />
-        </p>
-        <nav aria-label="Footer">
-          <ul className={s.links}>
-            <li>
-              <a href={pathFor('about', locale)}>{t.ui.nav.about}</a>
-            </li>
-            <li>
-              <a href={pathFor('investors', locale)}>{t.footer.investors}</a>
-            </li>
-            <li>
-              <a href={pathFor('privacy', locale)}>{t.footer.privacy}</a>
-            </li>
-            <li>
-              <a href={pathFor('legal', locale)}>{t.footer.legal}</a>
-            </li>
+
+      <nav className={s.map} aria-label="Footer">
+        {groups.map((g) => (
+          <div key={g.title} className={s.group}>
+            <p className="mono">{g.title}</p>
+            <ul>
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className={s.group}>
+          <p className="mono">{t.footer.follow}</p>
+          <ul>
             {company.social.map((l) => (
               <li key={l.href}>
                 <a href={l.href} rel="me noopener" target="_blank">
@@ -50,7 +82,18 @@ export function Footer({ route }: { route: Route }) {
               </li>
             ))}
           </ul>
-        </nav>
+        </div>
+        <p className={s.join}>
+          {t.footer.join} <a href={`mailto:${company.email}`}>{company.email}</a>
+        </p>
+      </nav>
+
+      <p className={s.word} aria-hidden="true">
+        <Mark className={s.wordMark} />
+        <Wordmark className={s.wordType} />
+      </p>
+
+      <div className={s.bottom}>
         <LanguageSwitch route={route} variant="footer" />
         <div className={s.end}>
           {!systemReduced && (
@@ -58,6 +101,9 @@ export function Footer({ route }: { route: Route }) {
               {t.ui.motion} <span aria-hidden="true">{userOff ? t.ui.off : t.ui.on}</span>
             </button>
           )}
+          <a className={s.top} href="#main">
+            {t.footer.backToTop} <span aria-hidden="true">↑</span>
+          </a>
           {/* The year is the build's; a visit after New Year before the next build keeps it quietly. */}
           <p className={s.legal} suppressHydrationWarning>
             © {company.founded}–{new Date().getFullYear()} {company.legalName}

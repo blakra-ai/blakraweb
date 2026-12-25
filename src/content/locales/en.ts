@@ -17,6 +17,8 @@ export const en: Dict = {
     legalDescription: 'Who runs blakra.us: BLAKRA LLC, its address and how to reach it.',
     aboutTitle: 'About BLAKRA — Practices, terms, industries and FAQ',
     aboutDescription: 'BLAKRA LLC, founded in 2024: five practices, one contract and one accountable team. What you can count on, how we engage, the industries we serve and answers to common questions.',
+    servicesTitle: 'Services: operations software, apps and AI — BLAKRA',
+    servicesDescription: 'What BLAKRA builds: admin panels, online shops, AI assistants, AI on your own data, mobile apps, warehouse systems and bots. A fixed price for the first system, and you own the code.',
     notFoundTitle: 'Page not found — BLAKRA',
     ogAlt: 'BLAKRA: Software with gravity.',
   },
@@ -24,7 +26,7 @@ export const en: Dict = {
   ui: {
     skip: 'Skip to content',
     home: 'home',
-    nav: { work: 'Work', engine: 'Capabilities', products: 'Products', people: 'People', about: 'About' },
+    nav: { work: 'Work', engine: 'Capabilities', products: 'Products', people: 'People', services: 'Services', about: 'About' },
     crumbs: { label: 'Breadcrumb', home: 'Home' },
     cta: 'Start a project',
     pauseMotion: 'Pause motion',
@@ -387,7 +389,25 @@ export const en: Dict = {
       contact: 'Describe the work in one sentence. We take it from there.',
     },
   },
-  footer: { line: 'Software with gravity.', investors: 'Sponsors and buyers', privacy: 'Privacy', legal: 'Legal notice', join: 'We’re hiring specialists:' },
+  footer: { line: 'Software with gravity.', investors: 'Sponsors and buyers', privacy: 'Privacy', legal: 'Legal notice', join: 'We’re hiring specialists:', explore: 'Explore', company: 'Company', follow: 'Follow', legalGroup: 'Legal', backToTop: 'Back to top' },
+
+  proof: {
+    eyebrow: 'What clients say',
+    title: 'In their own words.',
+    placeholder: 'Placeholder: a real, approved client quote goes here',
+    photo: 'Photo placeholder',
+  },
+
+  services: {
+    eyebrow: 'Services',
+    title: 'What we build, and what it takes.',
+    lede: 'Seven kinds of systems, each designed, built and run by one team, from the database to the screen, AI included. Find the one closest to yours: every project starts with a free first conversation and a fixed price.',
+    needsTitle: 'What we build',
+    layersTitle: 'The seven layers behind every system',
+    layersLede: 'Each service is a different stack of the same seven layers. We cover all of them, so nothing is lost between vendors.',
+    processTitle: 'How a project runs',
+    cta: 'Start a project',
+  },
 
   investors: {
     eyebrow: 'Our products',
@@ -428,6 +448,9 @@ export const en: Dict = {
       { heading: 'Changes', text: 'If what we do with your details changes, we update this page and the date below.' },
     ],
     questions: 'Questions:',
+    collectMeasured: 'What you type into the contact form (why you are writing, a name or company, an email address and your message), plus the time you sent it and the page’s language, so we can reply in it. The form also checks, in your browser, how long it was open and whether a field hidden from people was filled in; these only filter out spam and are not stored. This site sets no cookies and uses no advertising tools. To learn which pages help visitors, it measures visits without cookies (see “Measuring the site”); its fonts and files are served from our own server. Like any web server, ours logs each request (the IP address, time, page and browser) to keep the site running and secure.',
+    measured: { heading: 'Measuring the site', text: 'We count visits with Cloudflare Web Analytics, which sets no cookies and does not identify you. We may also record anonymous heatmaps and visits with Microsoft Clarity in its cookie-free mode, with everything you type into fields hidden. Both work on our behalf and may process data in the United States. We do this because we have a legitimate interest in knowing which pages help visitors (GDPR Art. 6(1)(f)). You can object at any time by writing to us, or block both with any content blocker.' },
+    crmRecipient: 'Enquiries are also copied into our customer records at HubSpot, which processes them on our behalf.',
   },
 
   legal: {
