@@ -55,6 +55,7 @@
 }
 .nav a {
   display: inline-block;
+  white-space: nowrap;
   padding: 0.5rem 0;
   transition: color 0.2s var(--ease);
 }
@@ -266,6 +267,13 @@
   outline-color: var(--body);
 }
 
+/* Narrow desktops (1100–1439): six links in four languages need the room, so the motion switch
+   stays in the footer only (it is there on every page). */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .toggle {
+    display: none;
+  }
+}
 /* Tablet (768–1100): the links go into the panel; the bar keeps the chip, the switch and the call to action. */
 @media (max-width: 1099px) {
   .nav {

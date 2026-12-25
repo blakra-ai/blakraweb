@@ -22,7 +22,7 @@ export function Services() {
   const sv = t.services
   const contact = pathFor('home', locale, '#contact')
   const head = (n: number, id: string, title: string, total = 3) => (
-    <div className={a.head}>
+    <div className={`${a.head} ${s.head}`}>
       <p className="mono" aria-hidden="true">
         {two(n)} / {two(total)}
       </p>

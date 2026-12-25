@@ -1,5 +1,10 @@
 /* /services: ink opening (About's), paper service cards, ink layers, paper process, ink close. */
 
+/* Headlines break between words only ("derrière" never splits). */
+div.head h2 {
+  hyphens: manual;
+}
+
 /* Seven services: cards on the panel colour, three across, each ending in its proof and its button. */
 .cards {
   display: grid;

@@ -80,8 +80,17 @@
   width: 40%;
 }
 
+/* Phones and tablets: the cards sit in one row that scrolls sideways, so three of them take one screen, not three. */
 @media (max-width: 899px) {
   .quotes {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 360px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .quote {
+    scroll-snap-align: start;
   }
 }
