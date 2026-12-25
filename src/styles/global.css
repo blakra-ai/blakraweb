@@ -1,7 +1,7 @@
-/* Fonts: self-hosted, latin subset, all three preloaded. Geist swaps in over a metric-matched
-   fallback (no shift); Geist Mono and Newsreader are `optional`: not there at first paint, never
-   swapped in later. Geist 300 is the display voice and 400 the text, Geist Mono the
-   instrument readouts, Newsreader italic only the guide's one spoken line per chapter (ADR-001 §3). */
+/* Fonts: two families, self-hosted, latin subset, both preloaded. Geist swaps in over a metric-matched
+   fallback (no shift); Newsreader is `optional`: not there at first paint, never swapped in later.
+   Geist 300 is the display voice, 400 the text and 500 with tabular figures the instrument readouts
+   (it replaced Geist Mono: two fonts at most); Newsreader italic only the guide's spoken lines. */
 @font-face {
   font-family: 'Geist';
   src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
@@ -20,13 +20,6 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Geist Mono';
-  src: url('../assets/fonts/geist-mono-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: optional;
-}
-@font-face {
   font-family: 'Newsreader';
   src: url('../assets/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
   font-weight: 200 800;
@@ -43,7 +36,7 @@
 :root {
   --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
 
   /*
    * Surfaces (art pass v2, "a light document with two dark windows"): the document is paper
@@ -225,6 +218,7 @@
 /* Mono readouts: 12 px is the floor; labels are shortened, never shrunk (revision-1 §13). */
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--mono-size);
   font-weight: 500;
   letter-spacing: var(--mono-track);

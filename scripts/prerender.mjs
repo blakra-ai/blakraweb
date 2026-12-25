@@ -14,14 +14,13 @@ const template = await readFile(join(dist, 'index.html'), 'utf8')
 const manifest = JSON.parse(await readFile(join(dist, '.vite/manifest.json'), 'utf8'))
 const { render, routes, llms, BASE, stripBase, withBase } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 
-// Preload the fonts that paint the first screen: Geist (swap, with a metric fallback), Newsreader and Geist Mono (optional).
+// Preload the fonts that paint the first screen: Geist (swap, with a metric fallback) and Newsreader (optional): the site's only two families.
 const assets = await readdir(join(dist, 'assets'))
 const geist = assets.find((f) => f.startsWith('geist-latin-wght-normal') && f.endsWith('.woff2'))
 if (!geist) throw new Error('prerender: Geist font asset not found in dist/assets')
 // The headline's italic ("gravity") is Newsreader: preloaded too, so the H1 never repaints late.
 const newsreader = assets.find((f) => f.startsWith('newsreader-latin-wght-italic') && f.endsWith('.woff2'))
-const mono = assets.find((f) => f.startsWith('geist-mono-latin-wght-normal') && f.endsWith('.woff2'))
-const fontPreload = [geist, newsreader, mono].filter(Boolean).map((f) => `<link rel="preload" href="${BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`)
+const fontPreload = [geist, newsreader].filter(Boolean).map((f) => `<link rel="preload" href="${BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`)
 // The hero's phone still is the first screen's largest paint on phones: it starts with the HTML.
 const phoneStill = assets.find((f) => f.startsWith('hero-still-phone') && /\.(jpg|webp)$/.test(f))
 const stillPreload = phoneStill ? [`<link rel="preload" href="${BASE}assets/${phoneStill}" as="image" media="(max-width: 767px)" fetchpriority="high">`] : []

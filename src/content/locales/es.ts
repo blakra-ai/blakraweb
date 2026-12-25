@@ -14,6 +14,8 @@ export const es: Dict = {
     legalDescription: 'Quién gestiona blakra.us: BLAKRA LLC, su dirección y cómo contactar con ella.',
     aboutTitle: 'Sobre BLAKRA — Áreas, compromisos, sectores y preguntas',
     aboutDescription: 'BLAKRA LLC, fundada en 2024: cinco áreas, un solo contrato y un equipo responsable. Con qué puede contar, cómo trabajamos, los sectores que atendemos y respuestas a preguntas frecuentes.',
+    servicesTitle: 'Servicios: software de operaciones, apps e IA — BLAKRA',
+    servicesDescription: 'Lo que construye BLAKRA: paneles de administración, tiendas en línea, asistentes de IA, IA sobre sus propios datos, apps móviles, sistemas de almacén y bots. Precio fijo para el primer sistema, y el código es suyo.',
     notFoundTitle: 'Página no encontrada — BLAKRA',
     ogAlt: 'BLAKRA: Software con gravedad.',
   },
@@ -21,7 +23,7 @@ export const es: Dict = {
   ui: {
     skip: 'Saltar al contenido',
     home: 'inicio',
-    nav: { work: 'Proyectos', engine: 'Capacidades', products: 'Productos', people: 'Equipo', about: 'Nosotros' },
+    nav: { work: 'Proyectos', engine: 'Capacidades', products: 'Productos', people: 'Equipo', services: 'Servicios', about: 'Nosotros' },
     crumbs: { label: 'Ruta de navegación', home: 'Inicio' },
     cta: 'Iniciar un proyecto',
     pauseMotion: 'Pausar las animaciones',
@@ -384,7 +386,25 @@ export const es: Dict = {
       contact: 'Describa el proyecto en una frase. Nosotros nos encargamos del resto.',
     },
   },
-  footer: { line: 'Software con gravedad.', investors: 'Patrocinio y compra', privacy: 'Privacidad', legal: 'Aviso legal', join: 'Buscamos especialistas:' },
+  footer: { line: 'Software con gravedad.', investors: 'Patrocinio y compra', privacy: 'Privacidad', legal: 'Aviso legal', join: 'Buscamos especialistas:', explore: 'Explorar', company: 'Empresa', follow: 'Síganos', legalGroup: 'Legal', backToTop: 'Volver arriba' },
+
+  proof: {
+    eyebrow: 'Lo que dicen los clientes',
+    title: 'En sus propias palabras.',
+    placeholder: 'Marcador: aquí irá una cita real y aprobada de un cliente',
+    photo: 'Marcador de foto',
+  },
+
+  services: {
+    eyebrow: 'Servicios',
+    title: 'Lo que construimos y lo que hace falta.',
+    lede: 'Siete tipos de sistemas, cada uno diseñado, construido y operado por un solo equipo, de la base de datos a la pantalla, IA incluida. Busque el que más se parezca al suyo: cada proyecto empieza con una primera conversación gratuita y un precio fijo.',
+    needsTitle: 'Lo que construimos',
+    layersTitle: 'Las siete capas detrás de cada sistema',
+    layersLede: 'Cada servicio combina de otra forma las mismas siete capas. Las cubrimos todas, para que nada se pierda entre proveedores.',
+    processTitle: 'Cómo avanza un proyecto',
+    cta: 'Iniciar un proyecto',
+  },
 
   investors: {
     eyebrow: 'Nuestros productos',
@@ -425,6 +445,9 @@ export const es: Dict = {
       { heading: 'Cambios', text: 'Si cambia lo que hacemos con sus datos, actualizaremos esta página y la fecha que figura abajo.' },
     ],
     questions: 'Preguntas:',
+    collectMeasured: 'Lo que escribe en el formulario de contacto (el motivo, un nombre o empresa, una dirección de correo y su mensaje), además de la hora de envío y el idioma de la página, para responderle en él. El formulario también comprueba, en su navegador, cuánto tiempo estuvo abierto y si se rellenó un campo oculto para las personas; esto solo filtra el spam y no se guarda. Este sitio no usa cookies ni herramientas publicitarias. Para saber qué páginas ayudan a los visitantes, mide las visitas sin cookies (vea «Medición del sitio»); sus fuentes y archivos se sirven desde nuestro propio servidor. Como cualquier servidor web, el nuestro registra cada solicitud (dirección IP, hora, página y navegador) para mantener el sitio en marcha y seguro.',
+    measured: { heading: 'Medición del sitio', text: 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni le identifica. También podemos registrar mapas de calor y visitas anónimas con Microsoft Clarity en su modo sin cookies; todo lo que escribe en los campos queda oculto. Ambos actúan en nuestro nombre y pueden tratar datos en Estados Unidos. Lo hacemos por nuestro interés legítimo en saber qué páginas ayudan a los visitantes (art. 6.1.f del RGPD). Puede oponerse en cualquier momento escribiéndonos, o bloquear ambos con un bloqueador de contenido.' },
+    crmRecipient: 'Las consultas también se copian en nuestro registro de clientes en HubSpot, que las trata en nuestro nombre.',
   },
 
   legal: {

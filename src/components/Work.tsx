@@ -2,6 +2,7 @@ import { shotUrl, work } from '../content/work'
 import { useI18n } from '../i18n'
 import { pathFor, workPath } from '../routes'
 import { Section } from './Section'
+import { Proof } from './Proof'
 import { useSwipe } from '../mobile/swipe'
 import { SwipeControls } from '../mobile/SwipeControls'
 import s from './Work.module.css'
@@ -59,6 +60,7 @@ export function Work() {
         })}
       </ul>
       <SwipeControls swipe={swipe} />
+      <Proof />
       <div className={s.closing}>
         <p className={s.also}>{w.also}</p>
         <a className="pill" data-primary data-size="lg" href={`${pathFor('home', locale)}#contact`}>

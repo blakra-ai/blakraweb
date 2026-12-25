@@ -44,7 +44,6 @@ const short = (s) => {
 
 const css = `
 @font-face { font-family: Geist; src: url(${font('geist-latin-wght-normal.woff2')}); font-weight: 100 900; }
-@font-face { font-family: GeistMono; src: url(${font('geist-mono-latin-wght-normal.woff2')}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; overflow: hidden; color: ${ink}; font-family: Geist; background: ${paper}; position: relative; }
 body.hero { background: linear-gradient(90deg, ${ink} 57%, rgba(11,11,16,.6) 66%, rgba(11,11,16,0) 80%), url(${hero}) right 0 top 0 / auto 700px no-repeat, ${ink}; color: ${paper}; }
@@ -54,10 +53,10 @@ body.hero .brand svg { color: ${paper} !important; }
 .brand { position: absolute; top: 52px; left: 72px; display: flex; gap: 16px; align-items: center; }
 .text { position: absolute; left: 72px; top: 150px; width: 620px; }
 .wide .text { width: 1000px; }
-.eyebrow { font-family: GeistMono; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: #ff5a1f; margin-bottom: 22px; }
+.eyebrow { font-family: Geist; font-weight: 500; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: #ff5a1f; margin-bottom: 22px; }
 h1 { font-weight: 600; font-size: 64px; line-height: 1.02; letter-spacing: -.04em; }
 p { margin-top: 24px; font-size: 26px; line-height: 1.32; color: #33363d; }
-.foot { position: absolute; left: 72px; right: 72px; bottom: 52px; display: flex; justify-content: space-between; font-family: GeistMono; font-size: 20px; color: #494d56; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 52px; display: flex; justify-content: space-between; font-family: Geist; font-weight: 500; font-size: 20px; color: #494d56; }
 .shot { position: absolute; right: 56px; top: 56px; bottom: 56px; width: 400px; display: grid; place-items: center; }
 .shot img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 18px 50px rgba(11,11,16,.28); background: ${ink}; }
 .shot.phone img { max-height: 518px; border-radius: 28px; border: 8px solid ${ink}; }

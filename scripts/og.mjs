@@ -20,7 +20,6 @@ const logo = `${brandSvg('mark.svg', 34)}${brandSvg('wordmark.svg', 12)}`
 const css = `
 @font-face { font-family: Geist; src: url(${font('geist-latin-wght-normal.woff2')}); font-weight: 100 900; }
 @font-face { font-family: Newsreader; src: url(${font('newsreader-latin-wght-italic.woff2')}); font-style: italic; font-weight: 200 800; }
-@font-face { font-family: GeistMono; src: url(${font('geist-mono-latin-wght-normal.woff2')}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; }
 /* The system right of the words, as on the end card: the frame a little smaller and moved right, so the orbit clears them. */
 body { width: 1200px; height: 630px; overflow: hidden; color: ${paper}; font-family: Geist;
@@ -29,7 +28,7 @@ body { width: 1200px; height: 630px; overflow: hidden; color: ${paper}; font-fam
 .brand { position: absolute; top: 60px; left: 72px; display: flex; gap: 16px; align-items: center; }
 h1 { position: absolute; left: 72px; bottom: 150px; font-weight: 600; font-size: 88px; line-height: .96; letter-spacing: -.045em; }
 em { font-family: Newsreader; font-weight: 400; letter-spacing: -.02em; }
-.foot { position: absolute; left: 72px; right: 72px; bottom: 64px; display: flex; justify-content: space-between; font-family: GeistMono; font-size: 22px; color: #8d8a83; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 64px; display: flex; justify-content: space-between; font-family: Geist; font-weight: 500; font-size: 22px; color: #8d8a83; }
 `
 const og = `<style>${css}</style><div class="brand">${logo}</div>
 <h1>Software with<br><em>gravity</em>.</h1>

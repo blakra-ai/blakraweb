@@ -6,6 +6,8 @@ import { pathFor, workPath, type Route } from './routes'
 export function breadcrumbs(route: Pick<Route, 'id' | 'locale' | 'slug'>, t: Dict): { name: string; href: string }[] {
   const home = { name: t.ui.crumbs.home, href: pathFor('home', route.locale) }
   switch (route.id) {
+    case 'services':
+      return [home, { name: t.services.eyebrow, href: pathFor('services', route.locale) }]
     case 'about':
       return [home, { name: t.about.eyebrow, href: pathFor('about', route.locale) }]
     case 'investors':

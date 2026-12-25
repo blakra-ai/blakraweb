@@ -16,6 +16,8 @@ function titleFor(route: Route, t: Dict) {
   switch (route.id) {
     case 'home':
       return { title: m.homeTitle, description: m.homeDescription }
+    case 'services':
+      return { title: m.servicesTitle, description: m.servicesDescription }
     case 'about':
       return { title: m.aboutTitle, description: m.aboutDescription }
     case 'investors':

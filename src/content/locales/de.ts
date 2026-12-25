@@ -14,6 +14,8 @@ export const de: Dict = {
     legalDescription: 'Wer blakra.us betreibt: die BLAKRA LLC, ihre Anschrift und wie Sie sie erreichen.',
     aboutTitle: 'Über BLAKRA — Bereiche, Zusagen, Branchen und FAQ',
     aboutDescription: 'BLAKRA LLC, gegründet 2024: fünf Fachbereiche, ein Vertrag und ein verantwortliches Team. Worauf Sie sich verlassen können, wie wir zusammenarbeiten, Branchen und Antworten auf häufige Fragen.',
+    servicesTitle: 'Leistungen: Betriebssoftware, Apps und KI — BLAKRA',
+    servicesDescription: 'Was BLAKRA baut: Admin-Panels, Onlineshops, KI-Assistenten, KI auf Ihren eigenen Daten, mobile Apps, Lager- und Datensysteme und Bots. Festpreis für das erste System, und der Code gehört Ihnen.',
     notFoundTitle: 'Seite nicht gefunden — BLAKRA',
     ogAlt: 'BLAKRA: Software mit Anziehungskraft.',
   },
@@ -21,7 +23,7 @@ export const de: Dict = {
   ui: {
     skip: 'Zum Inhalt springen',
     home: 'Startseite',
-    nav: { work: 'Projekte', engine: 'Leistungen', products: 'Produkte', people: 'Team', about: 'Über uns' },
+    nav: { work: 'Projekte', engine: 'Fähigkeiten', products: 'Produkte', people: 'Team', services: 'Leistungen', about: 'Über uns' },
     crumbs: { label: 'Brotkrümelnavigation', home: 'Startseite' },
     cta: 'Projekt starten',
     pauseMotion: 'Animationen anhalten',
@@ -384,7 +386,25 @@ export const de: Dict = {
       contact: 'Beschreiben Sie das Vorhaben in einem Satz. Den Rest übernehmen wir.',
     },
   },
-  footer: { line: 'Software mit Anziehungskraft.', investors: 'Sponsoren und Käufer', privacy: 'Datenschutz', legal: 'Impressum', join: 'Wir suchen Fachleute:' },
+  footer: { line: 'Software mit Anziehungskraft.', investors: 'Sponsoren und Käufer', privacy: 'Datenschutz', legal: 'Impressum', join: 'Wir suchen Fachleute:', explore: 'Entdecken', company: 'Unternehmen', follow: 'Folgen', legalGroup: 'Rechtliches', backToTop: 'Nach oben' },
+
+  proof: {
+    eyebrow: 'Was Kunden sagen',
+    title: 'In ihren eigenen Worten.',
+    placeholder: 'Platzhalter: hier steht ein echtes, freigegebenes Kundenzitat',
+    photo: 'Platzhalter für ein Foto',
+  },
+
+  services: {
+    eyebrow: 'Leistungen',
+    title: 'Was wir bauen und was es braucht.',
+    lede: 'Sieben Arten von Systemen, jedes von einem Team konzipiert, gebaut und betrieben, von der Datenbank bis zum Bildschirm, KI inklusive. Finden Sie das, was Ihrem am nächsten kommt: Jedes Projekt beginnt mit einem kostenlosen ersten Gespräch und einem Festpreis.',
+    needsTitle: 'Was wir bauen',
+    layersTitle: 'Die sieben Ebenen hinter jedem System',
+    layersLede: 'Jede Leistung ist eine andere Kombination derselben sieben Ebenen. Wir decken alle ab, damit zwischen Dienstleistern nichts verloren geht.',
+    processTitle: 'So läuft ein Projekt',
+    cta: 'Projekt starten',
+  },
 
   investors: {
     eyebrow: 'Unsere Produkte',
@@ -425,6 +445,9 @@ export const de: Dict = {
       { heading: 'Änderungen', text: 'Ändert sich, was wir mit Ihren Daten tun, aktualisieren wir diese Seite und das Datum unten.' },
     ],
     questions: 'Fragen:',
+    collectMeasured: 'Was Sie in das Kontaktformular eingeben (Ihr Anliegen, einen Namen oder ein Unternehmen, eine E-Mail-Adresse und Ihre Nachricht), dazu den Zeitpunkt des Absendens und die Sprache der Seite, damit wir in ihr antworten können. Das Formular prüft außerdem in Ihrem Browser, wie lange es geöffnet war und ob ein für Menschen unsichtbares Feld ausgefüllt wurde; das dient nur der Spam-Abwehr und wird nicht gespeichert. Diese Website setzt keine Cookies und nutzt keine Werbewerkzeuge. Um zu erfahren, welche Seiten Besuchern helfen, misst sie Besuche ohne Cookies (siehe „Messung der Website“); Schriften und Dateien kommen von unserem eigenen Server. Wie jeder Webserver protokolliert unserer jede Anfrage (IP-Adresse, Zeit, Seite und Browser), um die Website sicher zu betreiben.',
+    measured: { heading: 'Messung der Website', text: 'Wir zählen Besuche mit Cloudflare Web Analytics, das keine Cookies setzt und Sie nicht identifiziert. Außerdem können wir mit Microsoft Clarity im cookiefreien Modus anonyme Heatmaps und Besuchsaufzeichnungen erstellen; alles, was Sie in Felder eingeben, bleibt verborgen. Beide arbeiten in unserem Auftrag und können Daten in den USA verarbeiten. Grundlage ist unser berechtigtes Interesse zu verstehen, welche Seiten Besuchern helfen (Art. 6 Abs. 1 lit. f DSGVO). Sie können jederzeit widersprechen, indem Sie uns schreiben, oder beides mit einem Inhaltsblocker verhindern.' },
+    crmRecipient: 'Anfragen werden außerdem in unsere Kundenverwaltung bei HubSpot übernommen, das sie in unserem Auftrag verarbeitet.',
   },
 
   legal: {

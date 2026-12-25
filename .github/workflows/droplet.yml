@@ -22,6 +22,11 @@ jobs:
         env:
           SITE_BASE: /
           VITE_CONTACT_ENDPOINT: /api/contact
+          # Optional, free tools (FACTS.md, "Checklist additions"): set as repository variables; empty = off.
+          VITE_CF_BEACON_TOKEN: ${{ vars.VITE_CF_BEACON_TOKEN }}
+          VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
+          VITE_CRM: ${{ vars.VITE_CRM }}
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
       - name: Upload to droplet
         env:
           HOST: ${{ secrets.DROPLET_HOST }}

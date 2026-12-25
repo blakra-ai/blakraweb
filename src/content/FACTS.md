@@ -76,3 +76,17 @@ training bots included (owner goal: be found and cited).
 The film's old scene labels ("Store 04", "Line 3 · machine 4 stopped", the inbox messages) and its
 numbers ("65%", "12 stores", "25 drivers") are gone from the code. The drawn LIOXSA phone is a
 neutral recreation of the app's public look; it carries no claims and no user data.
+
+## Checklist additions (run 2026-12-25)
+
+Built from the owner's 15-point website checklist. Everything below is off until the owner supplies it,
+so a plain build is the site as before plus the Services page, the two-font type and the new footer.
+
+| Owner action | How | Until then |
+|---|---|---|
+| Client quotes (social proof) | Written permission from each client; add the exact words to `testimonials` in `shared.ts` | "What clients say" is not shown. A demo build (`VITE_DEMO_PLACEHOLDERS=1`) shows three marked empty slots |
+| Photos of the three principals | Send them; they replace the demo build's marked photo slots on People | People shows roles only |
+| Analytics: Cloudflare Web Analytics (free, no cookies) | Cloudflare dashboard → Web Analytics → add blakra.us → copy the token → build with `VITE_CF_BEACON_TOKEN=<token>` (repository variable in the Droplet workflow) and copy `deploy/blakra-headers.conf` to the server | no analytics; Privacy says so |
+| Heatmaps: Microsoft Clarity (free, run cookie-free) | clarity.microsoft.com → new project → copy the project id → build with `VITE_CLARITY_ID=<id>`; leave Clarity's masking on its default | no heatmaps |
+| CRM: HubSpot free CRM | Create a HubSpot form with the fields email, company and message; put `HUBSPOT_PORTAL_ID` and `HUBSPOT_FORM_GUID` in `/etc/blakra-contact.env` and build with `VITE_CRM=hubspot` | enquiries go to the inbox and messages.jsonl only |
+| Privacy text for analytics, heatmaps and the CRM | Shown automatically when the ids above are set (`privacy.collectMeasured`, `privacy.measured`, `privacy.crmRecipient`); a lawyer reviews it with the rest of the Privacy page | — |

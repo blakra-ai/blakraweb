@@ -6,6 +6,7 @@ import { useI18n } from '../i18n'
 import { getPulse, onPulse, type PulseChoice } from '../motion/pulse'
 import { InkWell, WellGrid } from '../features/observatory/Well'
 import { pathFor } from '../routes'
+import { demoPlaceholders } from '../lib/flags'
 import { ProductStage } from './ProductStage'
 import { Section } from './Section'
 import { useSwipe } from '../mobile/swipe'
@@ -60,7 +61,13 @@ export function People() {
           <p className={`m-only lede ${s.lede}`}>{t.people.ledeShort}</p>
           <ul ref={list} className={`m-swipe ${s.rows}`} aria-label={t.people.title} aria-roledescription="carousel">
             {t.people.roles.map((r) => (
-              <li key={r.role} className={s.r}>
+              <li key={r.role} className={`${s.r} ${demoPlaceholders ? s.withPhoto : ''}`}>
+                {/* Demo builds only: where each principal's real photo goes once it is sent. */}
+                {demoPlaceholders && (
+                  <i className={s.photo} aria-hidden="true">
+                    {t.proof.photo}
+                  </i>
+                )}
                 <b>{r.role}</b>
                 <div>
                   <span>{r.owns}</span>
