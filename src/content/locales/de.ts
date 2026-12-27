@@ -322,7 +322,7 @@ export const de: Dict = {
     roles: [
       { role: 'Gründer und Chief Technology Officer', owns: 'KI-Strategie und Systemarchitektur, vom ersten Diagramm bis zum Produktivbetrieb.', ask: 'Fragen Sie nach: ob KI überhaupt in Ihren Prozess gehört.' },
       { role: 'Senior Full-Stack Engineer und Leitung Backend', owns: 'Das Fundament jedes Systems: Backends, Datenplattformen und Zuverlässigkeit.', ask: 'Fragen Sie nach: Daten, denen man trauen kann, und Systemen, die laufen.' },
-      { role: 'Leitung Betrieb und Corporate Compliance', owns: 'Unternehmensführung, Compliance und Dienstleister, damit die geschäftliche Seite so sauber läuft wie der Code.', ask: 'Fragen Sie nach: Verträgen, NDAs und Datenschutz.' },
+      { role: 'Gründer und Leitung Betrieb', owns: 'Unternehmensführung, Compliance und Dienstleister, damit die geschäftliche Seite so sauber läuft wie der Code.', ask: 'Fragen Sie nach: Verträgen, NDAs und Datenschutz.' },
     ],
     bench: 'Fünf Fachbereiche tragen die Arbeit: Engineering, Product Design, Data & AI, Cloud & DevOps und Delivery. Wir besetzen jedes Projekt aus unserem Netzwerk von Fachleuten, unter einem Vertrag und mit einer benannten Ansprechperson.',
     practicesShort: ['Engineering', 'Product Design', 'Data & AI', 'Cloud & DevOps', 'Delivery'],

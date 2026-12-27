@@ -322,7 +322,7 @@ export const fr: Dict = {
     roles: [
       { role: 'Fondateur et directeur technique (CTO)', owns: 'Stratégie IA et architecture des systèmes, du premier schéma à la production.', ask: 'À aborder : la place de l’IA dans votre processus, si elle en a une.' },
       { role: 'Ingénieur full-stack senior et responsable backend', owns: 'Le socle de chaque système : backends, plateformes de données et fiabilité.', ask: 'À aborder : des données fiables et des systèmes qui tiennent.' },
-      { role: 'Responsable des opérations et de la conformité', owns: 'Gouvernance d’entreprise, conformité et fournisseurs, pour que la gestion tourne aussi proprement que le code.', ask: 'À aborder : contrats, NDA et protection des données.' },
+      { role: 'Fondateur et responsable des opérations', owns: 'Gouvernance d’entreprise, conformité et fournisseurs, pour que la gestion tourne aussi proprement que le code.', ask: 'À aborder : contrats, NDA et protection des données.' },
     ],
     bench: 'Cinq pôles portent le travail : Engineering, Product Design, Data & AI, Cloud & DevOps et Delivery. Nous constituons l’équipe de chaque projet à partir de notre réseau de spécialistes, sous un seul contrat et avec un responsable de compte désigné.',
     practicesShort: ['Engineering', 'Product Design', 'Data & AI', 'Cloud & DevOps', 'Delivery'],

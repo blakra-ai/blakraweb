@@ -322,7 +322,7 @@ export const es: Dict = {
     roles: [
       { role: 'Fundador y director de tecnología (CTO)', owns: 'Estrategia de IA y arquitectura de sistemas, del primer diagrama a producción.', ask: 'Pregunte por: si la IA tiene realmente sitio en su proceso.' },
       { role: 'Ingeniero full-stack sénior y responsable de backend', owns: 'La base de cada sistema: backends, plataformas de datos y fiabilidad.', ask: 'Pregunte por: datos fiables y sistemas que no se caen.' },
-      { role: 'Responsable de operaciones y cumplimiento corporativo', owns: 'Gobierno corporativo, cumplimiento y proveedores, para que el lado del negocio funcione tan limpio como el código.', ask: 'Pregunte por: contratos, NDA y protección de datos.' },
+      { role: 'Fundador y responsable de operaciones', owns: 'Gobierno corporativo, cumplimiento y proveedores, para que el lado del negocio funcione tan limpio como el código.', ask: 'Pregunte por: contratos, NDA y protección de datos.' },
     ],
     bench: 'Cinco áreas sostienen el trabajo: Engineering, Product Design, Data & AI, Cloud & DevOps y Delivery. Formamos cada proyecto con especialistas de nuestra red, bajo un solo contrato y con un responsable de cuenta designado.',
     practicesShort: ['Engineering', 'Product Design', 'Data & AI', 'Cloud & DevOps', 'Delivery'],

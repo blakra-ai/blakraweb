@@ -38,7 +38,7 @@ badge on any product marked `draft: true` in `shared.ts`.
 | Legal entity: BLAKRA LLC, 901 H St Ste 120, Sacramento, CA 95814-1817, USA | Footer, Legal notice, Privacy ("Who we are"), structured data | owner, 2026-10-27; phone removed from the site and the code 2026-11-02 | confirmed |
 | Founded in 2024 (footer years, structured data foundingDate) | Footer, structured data | owner, 2026-10-26 (the live site says 2024 in its timeline and 2019 in its structured data) | confirmed |
 | Social links: Instagram, X and Facebook, all `blakraai` | Footer, structured data (sameAs) | owner, 2026-11-08 (github.com/blakra is someone else's, checked 2026-10-27) | confirmed by owner |
-| Titles: Founder and Chief Technology Officer; Senior Full-Stack Engineer and Backend Lead; Head of Operations and Corporate Compliance, United States | People, structured data (founder) | live site team section | confirmed |
+| Titles: Founder and Chief Technology Officer; Senior Full-Stack Engineer and Backend Lead; Founder and Head of Operations (owner, 2026-12-27; was Head of Operations and Corporate Compliance) | People, structured data (founder) | live site team section; owner | confirmed |
 | Live-site figures (35+ engineers, 48+ clients, 22 countries, 99.97% uptime, years of experience) | not on this site | owner chose no headline stats | deliberately absent |
 | Start with one fixed-scope project; after launch, further work and support by agreement | How we work | owner, 2026-10-27 (support after launch: yes, by agreement) | confirmed |
 | We monitor, fix and improve systems after launch, under a written support agreement ("design, build and run") | Hero, meta, How we work | owner, 2026-10-27 | confirmed |
