@@ -82,9 +82,9 @@ export interface ProductFacts {
   draft: boolean
 }
 
-// The owner's own products. LIOXSA named by the owner 2026-11-02 (app screens + lioxsa.com privacy policy).
+// The owner's own products. LIOXSA named by the owner 2026-11-02 (app screens + lioxsa.com privacy policy); on the web, not iOS (owner, 2026-12-27).
 export const products: readonly ProductFacts[] = [
-  { id: 'skin', name: 'LIOXSA', stage: 'working', platforms: ['iOS'], layers: ['ai', 'data', 'apps'], href: 'https://lioxsa.com', draft: false },
+  { id: 'skin', name: 'LIOXSA', stage: 'working', platforms: ['Web'], layers: ['ai', 'data', 'apps'], href: 'https://lioxsa.com', draft: false },
 ]
 
 /**

@@ -67,7 +67,7 @@ describe('structured data', () => {
         expect(w.description).toBe(t.work.projects[r.slug!].about)
       }
       if (r.id === 'home' || r.id === 'investors') {
-        expect(graph.find((n) => types(n).includes('SoftwareApplication'))).toMatchObject({ name: 'LIOXSA', operatingSystem: 'iOS', url: 'https://lioxsa.com' })
+        expect(graph.find((n) => types(n).includes('SoftwareApplication'))).toMatchObject({ name: 'LIOXSA', operatingSystem: 'Web', url: 'https://lioxsa.com' })
       }
     })
   }
