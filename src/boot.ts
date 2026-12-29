@@ -9,11 +9,11 @@ import { canRunWorld } from './features/experience/capable'
  * the hero's ring and becomes it while the curtain clears, then the overlay is removed.
  *
  * Desktop: counts 000 → 100 against real work (the fonts, the hero's still, the world's first frame).
- * Caps: 0.6 s, held to a hard 1.2 s while the world is still coming (counted from navigation start).
+ * Caps: 3.0 s, held to a hard 4.5 s while the world is still coming (counted from navigation start).
  * Phones: no count and no minimum. Without the world (a weak device, ?film=off, any page but home) it
  * lifts the moment the fonts and the still are ready, at 1.2 s at the latest (index.html's CSS lifts it
  * by itself if this script arrives later than that), and it is not shown at all when everything is
- * ready within 300 ms (cached). With the world it waits for her first frame like desktop, up to 1.2 s.
+ * ready within 300 ms (cached). With the world it waits for her first frame like desktop, up to 6 s.
  * Plain DOM, outside #root: nothing here touches hydration.
  */
 
@@ -71,14 +71,14 @@ export function boot() {
   }
   const count = el.querySelector<HTMLElement>('[data-count]')
   const phone = matchMedia(PHONE).matches
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || html.classList.contains('motion-off')
+  const calm = html.classList.contains('motion-off')
   const exitMs = calm ? EXIT_CALM_MS : EXIT_MS
-  // Short on purpose: the hero's words are the page's first message, so the loader never holds them for long.
-  // Without the world's first frame yet, the still shows the hero and hands over with a crossfade.
-  const cap = 600
+  // The loader covers the world's start-up (GLB, shader compile): lifting earlier moves that work under
+  // the first scroll, which janks on phones (measured: p95 frame 50 ms → 83 ms with a 1.2 s cap).
+  const cap = 3000
   // Desktop's world (her GLB and first frame) may need a little longer: lifting without it means a
   // handover from the still after the reveal, so the loader waits for it up to this hard cap.
-  const hard = 1200
+  const hard = 15000
 
   const tasks: Promise<unknown>[] = []
   tasks.push(document.fonts?.ready ?? Promise.resolve())

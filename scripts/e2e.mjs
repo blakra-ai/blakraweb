@@ -76,8 +76,10 @@ try {
   check('AC1', 'unknown paths are not served as the home page', status404 === 404 || (await (await fetch(`${BASE}/does-not-exist`)).text()).includes(dicts.en.notFound.title), `status ${status404}`)
   await noJs.close()
 
-  // AC2: reduced motion: no pins, no Lenis, the day reads top to bottom, every line visible.
-  const calm = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } })
+  // AC2: motion off (the on-page switch, remembered; the system setting does not switch it off by the
+  // owner's choice): no pins, no Lenis, the day reads top to bottom, every line visible.
+  const calm = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+  await calm.addInitScript(() => localStorage.setItem('blakra:motion', 'off'))
   {
     const page = await calm.newPage()
     await page.goto(BASE + '/')
@@ -229,7 +231,8 @@ try {
     await lctx.close()
   }
   {
-    const lctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+    const lctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    await lctx.addInitScript(() => localStorage.setItem('blakra:motion', 'off'))
     const page = await lctx.newPage()
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' })
     const turning = await page.evaluate(() => getComputedStyle(document.querySelector('#boot .b-orbit')).animationName)

@@ -15,7 +15,7 @@ export const PORTHOLE = {
   /** Under this width there is no three.js at all (Stage.tsx): hidden on the paper. */
   phone: 768,
   /** From this width a right margin is reserved for it (global.css `--porthole-gutter`); under it, the corner. */
-  margin: 1360,
+  margin: 1200,
   /** Its centre's height in the margin, as a share of the viewport. */
   yShare: 0.62,
   /** Diameter in the margin: clamp(190px, 15vw, 230px); in the corner: clamp(112px, 9vw, 120px). */
