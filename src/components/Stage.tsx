@@ -284,7 +284,7 @@ export function Stage() {
       <div className={s.words}>
         <div className={s.block} data-station={3}>
           <p className="eyebrow mono">
-            {two(3)} / 10 &nbsp;·&nbsp; {t.pulse.eyebrow}
+            {t.pulse.eyebrow}
           </p>
           <h2 className={`h2 ${s.h2}`}>{t.pulse.title}</h2>
           <p className={`d-only lede ${s.lede}`}>{t.pulse.body}</p>
@@ -312,9 +312,9 @@ export function Stage() {
             <p className={`m-only lede ${s.lede}`}>{t.pulse.bodyShort}</p>
           </div>
         </div>
-        <div className={`${s.block} ${s.layersBlock}`} data-station={4} data-m-surface="ink">
+        <div id="capabilities" className={`${s.block} ${s.layersBlock}`} data-station={4} data-m-surface="ink">
           <p className="eyebrow mono">
-            {two(4)} / 10 &nbsp;·&nbsp; {t.engine.eyebrow}
+            {t.engine.eyebrow}
           </p>
           <h2 id="stage-title" className={`h2 ${s.h2}`} data-focus tabIndex={-1}>
             {t.engine.title}
@@ -340,7 +340,6 @@ export function Stage() {
           <p className={`lede ${s.crown}`}>{t.engine.crownTitle}</p>
         </div>
         <div className={`${s.block} ${s.picker}`} data-station={5} id="pulse">
-          <p className="eyebrow mono">{two(5)} / 10</p>
           <h2 id="pulse-title" className={`h2 ${s.h2}`} data-focus tabIndex={-1}>
             {t.pulse.ask}
           </h2>

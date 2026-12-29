@@ -15,7 +15,7 @@ export const PORTHOLE = {
   /** Under this width there is no three.js at all (Stage.tsx): hidden on the paper. */
   phone: 768,
   /** From this width a right margin is reserved for it (global.css `--porthole-gutter`); under it, the corner. */
-  margin: 1200,
+  margin: 1360,
   /** Its centre's height in the margin, as a share of the viewport. */
   yShare: 0.62,
   /** Diameter in the margin: clamp(190px, 15vw, 230px); in the corner: clamp(112px, 9vw, 120px). */
@@ -26,7 +26,7 @@ export const PORTHOLE = {
   cornerVw: 0.09,
   cornerMax: 120,
   /** Its clearance from the viewport's right edge and from the words (the gutter is d + 2 gaps). */
-  gap: 24,
+  gap: 32,
   /** The corner's inset from the right and bottom edges. */
   inset: 20,
   /** The hero contracts into it over at least this much scroll. */

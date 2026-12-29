@@ -470,7 +470,7 @@
     padding-right: 0;
   }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .faq summary::after {
     transition: none;
   }

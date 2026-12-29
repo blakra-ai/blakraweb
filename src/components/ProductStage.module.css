@@ -143,20 +143,20 @@
   justify-content: flex-end;
   gap: 12px 28px;
 }
+/* A secondary audience's door: ghost, so the page keeps one filled action per surface ("Start a project"). */
 .cta {
   height: 52px;
   padding: 0 26px;
   gap: 10px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--body);
+  background: transparent;
+  border-color: var(--porcelain);
+  color: var(--porcelain);
   font-size: 0.9375rem;
   white-space: normal;
   text-align: center;
 }
 .cta:hover {
-  background: #e8b55a;
-  border-color: #e8b55a;
+  border-color: var(--accent);
 }
 .cta:focus-visible,
 .link:focus-visible {
@@ -359,7 +359,7 @@
     grid-row: auto;
   }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .orbit,
   .sweep {
     animation: none;
@@ -475,7 +475,7 @@
     scale: 0.66;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     :global(html:not(.motion-off)) .phone {
       animation: m-tilt linear both;

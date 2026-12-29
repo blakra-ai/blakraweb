@@ -41,7 +41,7 @@
   /*
    * Surfaces (art pass v2, "a light document with two dark windows"): the document is paper
    * #f4f2ec with ink #0b0b0d, secondary #5f5c56 (5.9 : 1), hairlines at 14 % ink and ONE accent on
-   * paper, orange #ff5a1f, for state only (the thread, the caret, Send). The two dark windows (hero,
+   * paper, a deep gold #86621a (5 : 1, the gold's own hue so the brand keeps one accent), for state only (the thread, the caret, Send). The two dark windows (hero,
    * contact) re-declare the same names in `.dark` below, so every component keeps one vocabulary:
    * `--body` is the surface, `--porcelain` the text on it, `--grey` the secondary, `--accent` the state.
    */
@@ -56,8 +56,8 @@
   /* Control borders: ≥ 3 : 1 on their surface (revision-1 §10). */
   --ctrl: #7a776f;
   --ctrl-light: #7a776f;
-  --accent: #ff5a1f;
-  --accent-rgb: 255, 90, 31;
+  --accent: #86621a;
+  --accent-rgb: 134, 98, 26;
   /* The seven layers, root to crown: only ever a lit dot where layers are the subject. */
   --root: #e8352b;
   --sacral: #f57a1f;
@@ -210,6 +210,8 @@
   letter-spacing: -0.015em;
 }
 .lede {
+  /* A readable measure by default; a section can set its own narrower width. */
+  max-width: 65ch;
   font-size: var(--lead);
   line-height: 1.5;
   font-weight: 400;
@@ -517,7 +519,7 @@ html:not(.custom-cursor) .cursor-ring {
 
 /* Reduced motion, and the page switch: the HTML is the final state. Nothing types, scrubs or
    transitions; sticky holds become flow (the held sections opt in with [data-hold]). */
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
   }
@@ -541,7 +543,7 @@ main:focus {
   outline: none;
 }
 
-/* The porthole's margin (World.tsx sets the class and --porthole-gutter from porthole.ts, ≥ 1200 px):
+/* The porthole's margin (World.tsx sets the class and --porthole-gutter from porthole.ts, ≥ 1360 px):
    the paper's right column stops short of it, so it never sits on a line. */
 html.porthole-margin main > section:not(#top) {
   --porthole-pad: max(64px, var(--porthole-gutter, 0px));
@@ -727,7 +729,7 @@ main > section {
     transform: translate3d(-10px, -6px, 0) scale(1.035);
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   /* Loops stop while off screen (mobile.ts toggles data-paused). */
   [data-paused],
   [data-paused] * {

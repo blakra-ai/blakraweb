@@ -4,8 +4,8 @@ import { createPose, earBackFor, POSE, sectionLook, stepPose, type PoseInput } f
 import { createPerf } from '../src/features/navigator/living'
 
 describe('porthole layout', () => {
-  it('docks in the reserved right margin from 1200 px, at 62 % height, 190 … 230 px', () => {
-    for (const w of [1200, 1440, 1920, 2560]) {
+  it('docks in the reserved right margin from 1360 px, at 62 % height, 190 … 230 px', () => {
+    for (const w of [1360, 1440, 1920, 2560]) {
       const l = portholeLayout(w, 900)
       expect(l.mode).toBe('margin')
       expect(l.d).toBeGreaterThanOrEqual(190)
@@ -16,8 +16,8 @@ describe('porthole layout', () => {
       expect(l.cx + l.d / 2).toBeLessThanOrEqual(w)
     }
   })
-  it('falls back to the bottom-right corner under 1200 px, never under 112 px', () => {
-    for (const w of [768, 900, 1024, 1199]) {
+  it('falls back to the bottom-right corner under 1360 px, never under 112 px', () => {
+    for (const w of [768, 900, 1024, 1280, 1359]) {
       const l = portholeLayout(w, 800)
       expect(l.mode).toBe('corner')
       expect(l.gutter).toBe(0)

@@ -118,7 +118,7 @@
     display: block;
   }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .threadLine {
     transition: none;
   }

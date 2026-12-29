@@ -383,7 +383,7 @@
     row-gap: 24px;
   }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .strip a span {
     transition: none;
   }

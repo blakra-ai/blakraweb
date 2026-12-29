@@ -571,7 +571,7 @@
     opacity: 0.18;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     :global(html:not(.motion-off)) .wireLine {
       animation: m-wire linear both;

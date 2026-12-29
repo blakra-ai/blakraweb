@@ -79,7 +79,11 @@
   gap: 0.4rem 1.1rem;
   font-size: 0.875rem;
 }
+/* Standalone links: a 44 px hit height, and never narrower than 44 px. */
 .footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink-2, var(--grey));
   transition: color 0.2s var(--ease);
 }

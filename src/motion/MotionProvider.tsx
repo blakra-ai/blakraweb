@@ -115,9 +115,9 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setSystemReduced(false)
+    const sync = () => setSystemReduced(mq.matches)
     sync()
-    setUserOffState(readStoredOff() && false)
+    setUserOffState(readStoredOff())
     // Pins change the page height, so a linked section is scrolled to after they exist.
     if (location.hash) initialHashRef.current = location.hash
     // 'booted' tells the watchdog in index.html that the app runs (it keeps the motion layout).

@@ -2,7 +2,6 @@ import { Voice } from '../features/observatory/Line'
 import heroStill from '../assets/observatory/hero-still.jpg'
 import heroStillPhone from '../assets/observatory/hero-still-phone.webp'
 import { Window } from '../features/observatory/Window'
-import { chip } from '../features/observatory/gaugeMath'
 import { useI18n } from '../i18n'
 import { pathFor } from '../routes'
 import { Section } from './Section'
@@ -29,9 +28,6 @@ export function Hero() {
           <circle cx="198" cy="402" r="206" />
         </svg>
         <div className={s.inner}>
-          <p className={`mono ${s.tag}`} aria-hidden="true">
-            {chip(1)}
-          </p>
 
 
           <div className={s.words}>
@@ -45,7 +41,7 @@ export function Hero() {
               <span className="m-only">{p.ledeShort}</span>
             </p>
             <div className={s.actions}>
-              <a className="pill" data-cta href={`${pathFor('home', locale)}#contact`}>
+              <a className="pill" data-cta data-solid href={`${pathFor('home', locale)}#contact`}>
                 {t.ui.cta}
               </a>
               <a className={`mono ${s.cue}`} href="#pulse">

@@ -27,7 +27,7 @@ export function ProductStage() {
     <div className={`dark ${s.stage}`} data-loop>
       <div className={s.copy}>
         <div className={s.lead}>
-        <p className="eyebrow mono">02 / 10 &nbsp;·&nbsp; {t.products.eyebrow}</p>
+        <p className="eyebrow mono">{t.products.eyebrow}</p>
         <h2 id="products-title" className={`h2 ${s.h}`} data-focus tabIndex={-1}>
           {t.products.title}
         </h2>

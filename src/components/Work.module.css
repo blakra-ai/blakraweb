@@ -275,7 +275,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media not all {
+@media (prefers-reduced-motion: reduce) {
   .window img {
     transition: none;
   }
@@ -394,7 +394,7 @@
     margin: 8px 0 0;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     :global(html:not(.motion-off)) .steps::before {
       animation: m-draw linear both;

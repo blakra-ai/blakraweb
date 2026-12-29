@@ -15,7 +15,6 @@ import s from './Porcelain.module.css'
 
 const ORDER: readonly LayerId[] = ['cloud', 'data', 'automation', 'design', 'apps', 'growth', 'ai']
 const num = (id: LayerId) => ORDER.indexOf(id) + 1
-const two = (n: number) => String(n).padStart(2, '0')
 
 /** 02 Our products: the ink stage alone on the light surface. */
 export function Products() {
@@ -52,7 +51,7 @@ export function People() {
       <div className={s.col}>
         <div className={s.block}>
           <p className="eyebrow mono">
-            {two(8)} / 10 &nbsp;·&nbsp; {t.people.eyebrow}
+            {t.people.eyebrow}
           </p>
           <h2 id="people-title" className={`h2 ${s.h}`} data-focus tabIndex={-1}>
             {t.people.title}

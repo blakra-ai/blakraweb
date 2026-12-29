@@ -115,6 +115,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
+  /* A one-letter label ("X") still gets a full-size target. */
+  min-width: 44px;
   font-size: var(--step-0, 1rem);
   transition: color 0.3s, translate 0.3s;
 }
@@ -224,5 +226,13 @@
   }
   .group a:hover {
     translate: none;
+  }
+}
+
+/* Phones: thumb-sized targets for every standalone footer link (44 px). */
+@media (max-width: 767px) {
+  .group a,
+  .top {
+    min-height: 44px;
   }
 }

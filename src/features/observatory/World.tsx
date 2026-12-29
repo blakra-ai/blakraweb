@@ -310,7 +310,7 @@ function Passes({ handle, onDpr }: { handle: ReturnType<typeof createGuideHandle
     }
     // The paper reserves the porthole's margin (global.css reads the class and the gutter); the obstacles are measured after.
     const relayout = () => {
-      const l = portholeLayout(window.innerWidth, window.innerHeight)
+      const l = portholeLayout(document.documentElement.clientWidth, window.innerHeight)
       s.layout = l
       s.phone = isPhone()
       const root = document.documentElement
