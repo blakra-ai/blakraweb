@@ -3,14 +3,19 @@
  * (server/contact.gs) that answers JSON { ok }. Success is shown only when the
  * server confirms it; the honeypot and timing are enforced again on the server.
  */
-import type { Intent } from '../content/types'
+import type { Intent, Source } from '../content/types'
 
 export interface ContactFields {
   intent: Intent
   org: string
   email: string
   msg: string
+  /** "How did you hear about us?": optional, '' when not answered. */
+  source?: Source | ''
 }
+
+/** The answers to "How did you hear about us?" (the server checks the same list). */
+export const sources: readonly Source[] = ['search', 'instagram', 'x', 'facebook', 'linkedin', 'referral', 'event', 'other']
 
 /** Error codes; the words live in each locale (contact.errors). */
 export type ErrorCode = 'org' | 'email' | 'emailFormat' | 'msg' | 'msgLong'
@@ -21,10 +26,11 @@ export const limits = { org: 120, email: 254, msgMin: 10, msg: 2000, minMs: 3000
 
 // One plain address: no spaces, quotes, brackets, commas, angle brackets or invisible characters
 // (the server checks the same).
-const EMAIL = /^[^\s@<>()[\]\\,;:"\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+@[^\s@<>()[\]\\,;:"\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+\.[^\s@<>()[\]\\,;:".\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]{2,}$/
+export const EMAIL = /^[^\s@<>()[\]\\,;:"\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+@[^\s@<>()[\]\\,;:"\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]+\.[^\s@<>()[\]\\,;:".\u0080-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]{2,}$/
 
 export function normalize(f: ContactFields): ContactFields {
-  return { intent: intents.includes(f.intent) ? f.intent : 'commission', org: f.org.trim(), email: f.email.trim(), msg: f.msg.trim() }
+  const source = f.source && sources.includes(f.source) ? f.source : ''
+  return { intent: intents.includes(f.intent) ? f.intent : 'commission', org: f.org.trim(), email: f.email.trim(), msg: f.msg.trim(), source }
 }
 
 export function validate(input: ContactFields): FieldErrors {

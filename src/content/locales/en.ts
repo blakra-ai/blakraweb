@@ -380,6 +380,38 @@ export const en: Dict = {
       msg: 'Please add a little more detail: one sentence at least.',
       msgLong: 'Please keep it under 2,000 characters. We’ll ask for details later.',
     },
+    sourceLabel: 'How did you hear about us?',
+    optional: 'optional',
+    sourceNone: 'Choose one',
+    sources: {
+      search: 'Search engine',
+      instagram: 'Instagram',
+      x: 'X',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+      referral: 'A friend or colleague',
+      event: 'A podcast or event',
+      other: 'Somewhere else',
+    },
+    demoPreview: 'Demo: see the automatic reply this person would receive',
+  },
+
+  brief: {
+    eyebrow: 'Not ready to talk yet?',
+    title: 'Get our free project brief.',
+    lede: 'Seven questions to answer before you commission software: the same ones we ask in the first conversation.',
+    email: 'Email',
+    submit: 'Send me the brief',
+    submitting: 'Sending…',
+    success: 'Almost done: check your inbox and confirm, and the brief arrives in a minute.',
+    failure: 'That didn’t go through. Please try again in a moment.',
+    consent: 'You will receive the brief and two short follow-up emails over a week. Unsubscribe with one click in any of them.',
+    errors: {
+      email: 'Enter your email address.',
+      emailFormat: 'That email address looks incomplete.',
+    },
+    demoPreview: 'Demo: see the emails this person would receive',
+    demoEmails: ['1. Confirm your address', '2. The project brief (right after confirming)', '3. Follow-up, day 3', '4. Follow-up, day 7'],
   },
 
   navigator: {
@@ -451,6 +483,10 @@ export const en: Dict = {
     collectMeasured: 'What you type into the contact form (why you are writing, a name or company, an email address and your message), plus the time you sent it and the page’s language, so we can reply in it. The form also checks, in your browser, how long it was open and whether a field hidden from people was filled in; these only filter out spam and are not stored. This site sets no cookies and uses no advertising tools. To learn which pages help visitors, it measures visits without cookies (see “Measuring the site”); its fonts and files are served from our own server. Like any web server, ours logs each request (the IP address, time, page and browser) to keep the site running and secure.',
     measured: { heading: 'Measuring the site', text: 'We count visits with Cloudflare Web Analytics, which sets no cookies and does not identify you. We may also record anonymous heatmaps and visits with Microsoft Clarity in its cookie-free mode, with everything you type into fields hidden. Both work on our behalf and may process data in the United States. We do this because we have a legitimate interest in knowing which pages help visitors (GDPR Art. 6(1)(f)). You can object at any time by writing to us, or block both with any content blocker.' },
     crmRecipient: 'Enquiries are also copied into our customer records at HubSpot, which processes them on our behalf.',
+    funnel: {
+      heading: 'The free project brief',
+      text: 'If you ask for our project brief, we keep your email address, the page’s language and the times you asked and confirmed. We first send one email to confirm the address; only after you confirm do we send the brief and two follow-up emails over the next week. The emails are sent by Resend, which processes them on our behalf and may do so in the United States. The legal basis is your consent (GDPR Art. 6(1)(a)), which you can withdraw at any time with the unsubscribe link in each email or by writing to us; we then send nothing more and delete the address within 30 days. Answers to “How did you hear about us?” in the contact form are optional and only tell us which channels work.',
+    },
   },
 
   legal: {

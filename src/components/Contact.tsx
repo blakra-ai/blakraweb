@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { company } from '../content/shared'
-import type { Intent } from '../content/types'
+import type { Intent, Source } from '../content/types'
 import { Window } from '../features/observatory/Window'
 import { obs } from '../features/observatory/state'
 import { locales, useI18n } from '../i18n'
 import { pathFor } from '../routes'
-import { intents, limits, sendContact, validate, type ContactFields, type FieldErrors } from '../lib/contact'
+import { intents, limits, sendContact, sources, validate, type ContactFields, type FieldErrors } from '../lib/contact'
+import { demoPlaceholders, funnel } from '../lib/flags'
+import { withBase } from '../base'
+import { Brief } from './Brief'
 import { onPulse } from '../motion/pulse'
 import { composeMail } from './contactMail'
 import { Section } from './Section'
@@ -114,13 +117,25 @@ export function Contact() {
     e.preventDefault()
     if (status === 'sending') return
     const data = new FormData(e.currentTarget)
-    const fields: ContactFields = { intent, org: String(data.get('org') ?? ''), email: String(data.get('email') ?? ''), msg: String(data.get('msg') ?? '') }
+    const fields: ContactFields = {
+      intent,
+      org: String(data.get('org') ?? ''),
+      email: String(data.get('email') ?? ''),
+      msg: String(data.get('msg') ?? ''),
+      source: (String(data.get('source') ?? '') as Source) || '',
+    }
     const found = validate(fields)
     setErrors(found)
     if (Object.keys(found).length) {
       // The summary is read first; its links lead to each field.
       if (status === 'mailed') setStatus('idle')
       requestAnimationFrame(() => summaryRef.current?.focus())
+      return
+    }
+    if (!endpoint && demoPlaceholders) {
+      // A demo build sends nothing: it shows the success state and links to the reply the visitor would get.
+      setStatus('sent')
+      obs.transmitAt = obs.clock
       return
     }
     if (!endpoint) {
@@ -186,6 +201,13 @@ export function Contact() {
             <>
               <div ref={doneRef} className={s.done} role="status" tabIndex={-1}>
                 <p>{c.success}</p>
+                {demoPlaceholders && (
+                  <p className={s.demoLink}>
+                    <a href={withBase(`/emails/${locales[locale].lang}/auto-reply.html`)} target="_blank" rel="noopener">
+                      {c.demoPreview}
+                    </a>
+                  </p>
+                )}
               </div>
               <p className={s.after}>{c.horizon}</p>
               <p className={s.after}>
@@ -238,6 +260,19 @@ export function Contact() {
                 <Field name="email" label={c.email} type="email" autoComplete="email" error={err('email')} maxLength={limits.email} />
                 <Field name="msg" label={door.msg} placeholder={door.placeholder} textarea error={err('msg')} maxLength={limits.msg} />
               </fieldset>
+              <div className={`${s.field} ${s.source}`}>
+                <label htmlFor="contact-source" className={`mono ${s.label}`}>
+                  {c.sourceLabel} <span className={s.optional}>({c.optional})</span>
+                </label>
+                <select id="contact-source" name="source" className={`${s.control} ${s.select}`} defaultValue="" disabled={sending}>
+                  <option value="">{c.sourceNone}</option>
+                  {sources.map((id) => (
+                    <option key={id} value={id}>
+                      {c.sources[id]}
+                    </option>
+                  ))}
+                </select>
+              </div>
               {/* The honeypot: hidden from everyone and every reader; a bot that fills it sends nothing. */}
               <div className={s.trap} aria-hidden="true">
                 <label>
@@ -274,6 +309,7 @@ export function Contact() {
               </noscript>
             </form>
           )}
+          {funnel && <Brief />}
         </div>
       {/* Her closing line: on the disk's ink from 1200 px, in the disk on phones, under the panel between (Contact.module.css). */}
       <div className={s.voice}>

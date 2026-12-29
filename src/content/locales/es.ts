@@ -377,6 +377,38 @@ export const es: Dict = {
       msg: 'Describa su consulta en al menos una frase, por favor.',
       msgLong: 'Por favor, no supere los 2000 caracteres. Los detalles se los pediremos después.',
     },
+    sourceLabel: '¿Cómo nos conoció?',
+    optional: 'opcional',
+    sourceNone: 'Elija una opción',
+    sources: {
+      search: 'Buscador',
+      instagram: 'Instagram',
+      x: 'X',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+      referral: 'Un amigo o colega',
+      event: 'Un pódcast o evento',
+      other: 'En otro sitio',
+    },
+    demoPreview: 'Demo: ver la respuesta automática que recibiría esta persona',
+  },
+
+  brief: {
+    eyebrow: '¿Aún no quiere hablar?',
+    title: 'Reciba nuestro brief de proyecto gratuito.',
+    lede: 'Siete preguntas antes de encargar software: las mismas que hacemos en la primera conversación.',
+    email: 'Correo electrónico',
+    submit: 'Enviarme el brief',
+    submitting: 'Enviando…',
+    success: 'Casi listo: confirme en su bandeja de entrada y el brief llegará en un minuto.',
+    failure: 'No se pudo enviar. Inténtelo de nuevo en un momento.',
+    consent: 'Recibirá el brief y dos correos breves de seguimiento durante una semana. Puede darse de baja con un clic en cualquiera de ellos.',
+    errors: {
+      email: 'Escriba su correo electrónico.',
+      emailFormat: 'Esa dirección parece incompleta.',
+    },
+    demoPreview: 'Demo: ver los correos que recibiría esta persona',
+    demoEmails: ['1. Confirmar la dirección', '2. El brief de proyecto (justo tras confirmar)', '3. Seguimiento, día 3', '4. Seguimiento, día 7'],
   },
 
   navigator: {
@@ -448,6 +480,10 @@ export const es: Dict = {
     collectMeasured: 'Lo que escribe en el formulario de contacto (el motivo, un nombre o empresa, una dirección de correo y su mensaje), además de la hora de envío y el idioma de la página, para responderle en él. El formulario también comprueba, en su navegador, cuánto tiempo estuvo abierto y si se rellenó un campo oculto para las personas; esto solo filtra el spam y no se guarda. Este sitio no usa cookies ni herramientas publicitarias. Para saber qué páginas ayudan a los visitantes, mide las visitas sin cookies (vea «Medición del sitio»); sus fuentes y archivos se sirven desde nuestro propio servidor. Como cualquier servidor web, el nuestro registra cada solicitud (dirección IP, hora, página y navegador) para mantener el sitio en marcha y seguro.',
     measured: { heading: 'Medición del sitio', text: 'Contamos las visitas con Cloudflare Web Analytics, que no usa cookies ni le identifica. También podemos registrar mapas de calor y visitas anónimas con Microsoft Clarity en su modo sin cookies; todo lo que escribe en los campos queda oculto. Ambos actúan en nuestro nombre y pueden tratar datos en Estados Unidos. Lo hacemos por nuestro interés legítimo en saber qué páginas ayudan a los visitantes (art. 6.1.f del RGPD). Puede oponerse en cualquier momento escribiéndonos, o bloquear ambos con un bloqueador de contenido.' },
     crmRecipient: 'Las consultas también se copian en nuestro registro de clientes en HubSpot, que las trata en nuestro nombre.',
+    funnel: {
+      heading: 'El brief de proyecto gratuito',
+      text: 'Si pide nuestro brief de proyecto, guardamos su correo electrónico, el idioma de la página y las fechas de la petición y la confirmación. Primero enviamos un correo para confirmar la dirección; solo después de que confirme enviamos el brief y dos correos de seguimiento durante la semana siguiente. Los envía Resend, que los trata en nuestro nombre, posiblemente en Estados Unidos. La base legal es su consentimiento (art. 6.1.a del RGPD), que puede retirar en cualquier momento con el enlace de baja de cada correo o escribiéndonos; entonces no enviamos nada más y borramos la dirección en un plazo de 30 días. La respuesta a «¿Cómo nos conoció?» en el formulario es opcional y solo nos dice qué canales funcionan.',
+    },
   },
 
   legal: {

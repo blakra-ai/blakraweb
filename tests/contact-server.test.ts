@@ -6,7 +6,7 @@ const ok = { org: 'Acme', email: 'a@b.co', msg: 'Hello there, we need an app.', 
 
 describe('contact server', () => {
   it('accepts a valid message and cleans it', () => {
-    expect(check({ ...ok, org: ' Acme\r\nBcc: x ' }).message).toEqual({ intent: 'partner', lang: 'de', org: 'Acme Bcc: x', email: 'a@b.co', msg: ok.msg })
+    expect(check({ ...ok, org: ' Acme\r\nBcc: x ' }).message).toEqual({ intent: 'partner', lang: 'de', org: 'Acme Bcc: x', email: 'a@b.co', msg: ok.msg, source: '' })
   })
   it('drops bots silently', () => {
     expect(check({ ...ok, website: 'x' })).toEqual({ drop: true })

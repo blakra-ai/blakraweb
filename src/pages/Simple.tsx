@@ -5,7 +5,7 @@ import { Section } from '../components/Section'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import type { PageId } from '../routes'
 import { pathFor } from '../routes'
-import { crmHubspot, measured } from '../lib/flags'
+import { crmHubspot, funnel, measured } from '../lib/flags'
 import { Closing, Ring, two } from './Inner'
 import i from './Inner.module.css'
 import z from './Sponsors.module.css'
@@ -210,6 +210,7 @@ function privacySections(p: ReturnType<typeof useI18n>['t']['privacy']) {
     return sec
   })
   if (measured) out.splice(3, 0, p.measured)
+  if (funnel) out.splice(measured ? 4 : 3, 0, p.funnel)
   return out
 }
 

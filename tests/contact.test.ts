@@ -49,7 +49,7 @@ describe('sendContact (AC5, O1, O2)', () => {
     expect(url).toBe('https://example.test/exec')
     expect(init.method).toBe('POST')
     expect((init.headers as Record<string, string>)['Content-Type']).toMatch(/^text\/plain/)
-    expect(JSON.parse(String(init.body))).toEqual({ ...good, website: '', elapsed: 12000, lang: 'en' })
+    expect(JSON.parse(String(init.body))).toEqual({ ...good, source: '', website: '', elapsed: 12000, lang: 'en' })
   })
 
   it('reports success only when the server confirms it', async () => {

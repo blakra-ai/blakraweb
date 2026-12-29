@@ -14,3 +14,7 @@ export const measured = Boolean(cfBeaconToken || clarityId)
 export const crmHubspot = env.VITE_CRM === 'hubspot'
 /** A demo build: marked placeholders for client quotes and team photos. Never set for blakra.us. */
 export const demoPlaceholders = env.VITE_DEMO_PLACEHOLDERS === '1'
+/** Where the free project brief signup posts; empty = the signup is hidden (a demo build shows it, sending nothing). */
+export const subscribeEndpoint: string = env.VITE_SUBSCRIBE_ENDPOINT ?? ''
+/** The funnel is on: the brief signup shows and the privacy page describes its emails. */
+export const funnel = Boolean(subscribeEndpoint) || demoPlaceholders

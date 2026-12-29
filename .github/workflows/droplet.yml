@@ -26,6 +26,8 @@ jobs:
           VITE_CF_BEACON_TOKEN: ${{ vars.VITE_CF_BEACON_TOKEN }}
           VITE_CLARITY_ID: ${{ vars.VITE_CLARITY_ID }}
           VITE_CRM: ${{ vars.VITE_CRM }}
+          # The free project brief signup: /api/subscribe once FUNNEL_SECRET is in /etc/blakra-contact.env.
+          VITE_SUBSCRIBE_ENDPOINT: ${{ vars.VITE_SUBSCRIBE_ENDPOINT }}
           VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
       - name: Upload to droplet
         env:

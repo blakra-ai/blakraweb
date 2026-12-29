@@ -377,6 +377,38 @@ export const fr: Dict = {
       msg: 'Merci de préciser votre demande en une phrase au moins.',
       msgLong: 'Merci de rester sous 2 000 caractères. Nous vous demanderons les détails plus tard.',
     },
+    sourceLabel: 'Comment nous avez-vous connus ?',
+    optional: 'facultatif',
+    sourceNone: 'Choisir',
+    sources: {
+      search: 'Moteur de recherche',
+      instagram: 'Instagram',
+      x: 'X',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+      referral: 'Un ami ou un collègue',
+      event: 'Un podcast ou un événement',
+      other: 'Ailleurs',
+    },
+    demoPreview: 'Démo : voir la réponse automatique que cette personne recevrait',
+  },
+
+  brief: {
+    eyebrow: 'Pas encore prêt à en parler ?',
+    title: 'Recevez notre cahier de projet gratuit.',
+    lede: 'Sept questions avant de commander un logiciel : celles que nous posons lors du premier échange.',
+    email: 'E-mail',
+    submit: 'Recevoir le cahier',
+    submitting: 'Envoi…',
+    success: 'Presque fini : confirmez dans votre boîte de réception, et le cahier arrive dans une minute.',
+    failure: 'L’envoi n’a pas abouti. Merci de réessayer dans un instant.',
+    consent: 'Vous recevrez le cahier et deux courts e-mails de suivi sur une semaine. Désabonnement en un clic dans chacun.',
+    errors: {
+      email: 'Indiquez votre adresse e-mail.',
+      emailFormat: 'Cette adresse e-mail semble incomplète.',
+    },
+    demoPreview: 'Démo : voir les e-mails que cette personne recevrait',
+    demoEmails: ['1. Confirmer l’adresse', '2. Le cahier de projet (juste après la confirmation)', '3. Suivi, jour 3', '4. Suivi, jour 7'],
   },
 
   navigator: {
@@ -448,6 +480,10 @@ export const fr: Dict = {
     collectMeasured: 'Ce que vous saisissez dans le formulaire de contact (l’objet de votre demande, un nom ou une entreprise, une adresse e-mail et votre message), ainsi que l’heure d’envoi et la langue de la page, pour vous répondre dans cette langue. Le formulaire vérifie aussi, dans votre navigateur, combien de temps il est resté ouvert et si un champ invisible pour les humains a été rempli ; cela sert seulement à filtrer le spam et n’est pas conservé. Ce site ne dépose aucun cookie et n’utilise aucun outil publicitaire. Pour savoir quelles pages aident les visiteurs, il mesure les visites sans cookies (voir « Mesure du site ») ; ses polices et fichiers sont servis par notre propre serveur. Comme tout serveur web, le nôtre journalise chaque requête (adresse IP, heure, page et navigateur) pour assurer le fonctionnement et la sécurité du site.',
     measured: { heading: 'Mesure du site', text: 'Nous comptons les visites avec Cloudflare Web Analytics, qui ne dépose aucun cookie et ne vous identifie pas. Nous pouvons aussi enregistrer des cartes de chaleur et des visites anonymes avec Microsoft Clarity en mode sans cookies ; tout ce que vous saisissez dans les champs reste masqué. Tous deux agissent pour notre compte et peuvent traiter des données aux États-Unis. Nous le faisons sur la base de notre intérêt légitime à savoir quelles pages aident les visiteurs (art. 6, par. 1, f du RGPD). Vous pouvez vous y opposer à tout moment en nous écrivant, ou les bloquer avec un bloqueur de contenu.' },
     crmRecipient: 'Les demandes sont aussi copiées dans notre fichier clients chez HubSpot, qui les traite pour notre compte.',
+    funnel: {
+      heading: 'Le cahier de projet gratuit',
+      text: 'Si vous demandez notre cahier de projet, nous conservons votre adresse e-mail, la langue de la page et les dates de la demande et de la confirmation. Nous envoyons d’abord un e-mail pour confirmer l’adresse ; ce n’est qu’après votre confirmation que nous envoyons le cahier puis deux e-mails de suivi la semaine suivante. Les e-mails sont envoyés par Resend, qui les traite pour notre compte, éventuellement aux États-Unis. La base légale est votre consentement (art. 6(1)(a) du RGPD), que vous pouvez retirer à tout moment via le lien de désabonnement de chaque e-mail ou en nous écrivant ; nous n’envoyons alors plus rien et supprimons l’adresse sous 30 jours. La réponse à « Comment nous avez-vous connus ? » dans le formulaire est facultative et nous indique seulement quels canaux fonctionnent.',
+    },
   },
 
   legal: {

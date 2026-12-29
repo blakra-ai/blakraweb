@@ -49,8 +49,9 @@ server {
         default_type application/manifest+json;
     }
 
-    # The contact form (server/contact/server.mjs on 127.0.0.1:8787, systemd blakra-contact).
-    location = /api/contact {
+    # The contact form, the brief signup and its confirm/unsubscribe links
+    # (server/contact/server.mjs on 127.0.0.1:8787, systemd blakra-contact).
+    location /api/ {
         include /etc/nginx/snippets/blakra-headers.conf;
         client_max_body_size 16k;
         proxy_set_header X-Real-IP $remote_addr;

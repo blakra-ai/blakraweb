@@ -15,6 +15,8 @@ export type ProductId = 'skin'
 export type StageId = 'working'
 export type AiBlockId = 'agents' | 'documents' | 'extraction' | 'vision' | 'training' | 'evaluation'
 export type Intent = 'commission' | 'partner' | 'invest'
+/** "How did you hear about us?" (src/lib/contact.ts sources). */
+export type Source = 'search' | 'instagram' | 'x' | 'facebook' | 'linkedin' | 'referral' | 'event' | 'other'
 
 /** One project of the selected client work: descriptive copy only, no figures (run 2026-11-02-portfolio). */
 export interface WorkText {
@@ -225,6 +227,33 @@ export interface Dict {
     /** The error summary's title above the form (d-05-form-states). */
     errorsTitle: string
     errors: { org: string; email: string; emailFormat: string; msg: string; msgLong: string }
+    /** "How did you hear about us?": an optional select under the message. */
+    sourceLabel: string
+    /** Shown after the label: the field is optional. */
+    optional: string
+    /** The select's empty first choice. */
+    sourceNone: string
+    sources: Record<Source, string>
+    /** Demo builds only: under the success message, the link to the automatic reply. */
+    demoPreview: string
+  }
+  /** The free project brief signup under the contact form (double opt-in; on when VITE_SUBSCRIBE_ENDPOINT is set). */
+  brief: {
+    eyebrow: string
+    title: string
+    lede: string
+    email: string
+    submit: string
+    submitting: string
+    /** After a signup: check your inbox to confirm. */
+    success: string
+    failure: string
+    /** Under the button: what they will receive and how to stop it. */
+    consent: string
+    errors: { email: string; emailFormat: string }
+    /** Demo builds only: links to the confirmation, the brief and the two follow-ups. */
+    demoPreview: string
+    demoEmails: [string, string, string, string]
   }
   /**
    * The Navigator's voice: the typed line in the hero and at contact only (owner, 2026-11-02);
@@ -303,6 +332,8 @@ export interface Dict {
     measured: { heading: string; text: string }
     /** Added to the "who receives it" section while enquiries are copied to the CRM (VITE_CRM=hubspot). */
     crmRecipient: string
+    /** An extra section while the brief signup is on (VITE_SUBSCRIBE_ENDPOINT). */
+    funnel: { heading: string; text: string }
   }
   /** Provider identification; the facts themselves are in shared.ts (company). */
   legal: {

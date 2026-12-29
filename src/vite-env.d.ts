@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_CLARITY_ID?: string
   /** 'hubspot' while the contact endpoint copies enquiries to HubSpot (server/contact): the privacy page names it. */
   readonly VITE_CRM?: string
+  /** '/api/subscribe' once the server has FUNNEL_SECRET: shows the free project brief signup; unset = hidden. */
+  readonly VITE_SUBSCRIBE_ENDPOINT?: string
   /** '1' only for a demo build: shows marked placeholders where real client quotes and team photos will go. */
   readonly VITE_DEMO_PLACEHOLDERS?: string
 }

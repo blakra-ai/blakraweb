@@ -383,3 +383,33 @@ textarea.control {
     margin-top: 28px;
   }
 }
+
+/* "How did you hear about us?": optional, one row under the fields. */
+.source {
+  max-width: 360px;
+}
+.optional {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--grey) 50%), linear-gradient(135deg, var(--grey) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.select option {
+  color: #0b0b0d;
+  background: #f4f1ea;
+}
+
+/* Demo builds: the link to the email the visitor would receive. */
+.demoLink {
+  margin-top: 8px;
+}
+.demoLink a {
+  color: var(--porcelain);
+  border-bottom: 1px solid var(--ctrl);
+}

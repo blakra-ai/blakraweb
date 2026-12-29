@@ -377,6 +377,38 @@ export const de: Dict = {
       msg: 'Bitte beschreiben Sie Ihr Anliegen in mindestens einem Satz.',
       msgLong: 'Bitte bleiben Sie unter 2.000 Zeichen. Nach Details fragen wir später.',
     },
+    sourceLabel: 'Wie haben Sie von uns erfahren?',
+    optional: 'optional',
+    sourceNone: 'Bitte wählen',
+    sources: {
+      search: 'Suchmaschine',
+      instagram: 'Instagram',
+      x: 'X',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+      referral: 'Empfehlung von Bekannten',
+      event: 'Podcast oder Veranstaltung',
+      other: 'Anderswo',
+    },
+    demoPreview: 'Demo: die automatische Antwort ansehen, die diese Person erhält',
+  },
+
+  brief: {
+    eyebrow: 'Noch nicht bereit für ein Gespräch?',
+    title: 'Holen Sie sich unser kostenloses Projekt-Briefing.',
+    lede: 'Sieben Fragen, bevor Sie Software in Auftrag geben: dieselben, die wir im ersten Gespräch stellen.',
+    email: 'E-Mail',
+    submit: 'Briefing senden',
+    submitting: 'Wird gesendet…',
+    success: 'Fast geschafft: Bestätigen Sie in Ihrem Postfach, dann kommt das Briefing in einer Minute.',
+    failure: 'Das hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.',
+    consent: 'Sie erhalten das Briefing und zwei kurze E-Mails im Laufe einer Woche. In jeder können Sie sich mit einem Klick abmelden.',
+    errors: {
+      email: 'Geben Sie Ihre E-Mail-Adresse ein.',
+      emailFormat: 'Diese E-Mail-Adresse scheint unvollständig.',
+    },
+    demoPreview: 'Demo: die E-Mails ansehen, die diese Person erhält',
+    demoEmails: ['1. Adresse bestätigen', '2. Das Projekt-Briefing (direkt nach der Bestätigung)', '3. Nachfass-E-Mail, Tag 3', '4. Nachfass-E-Mail, Tag 7'],
   },
 
   navigator: {
@@ -448,6 +480,10 @@ export const de: Dict = {
     collectMeasured: 'Was Sie in das Kontaktformular eingeben (Ihr Anliegen, einen Namen oder ein Unternehmen, eine E-Mail-Adresse und Ihre Nachricht), dazu den Zeitpunkt des Absendens und die Sprache der Seite, damit wir in ihr antworten können. Das Formular prüft außerdem in Ihrem Browser, wie lange es geöffnet war und ob ein für Menschen unsichtbares Feld ausgefüllt wurde; das dient nur der Spam-Abwehr und wird nicht gespeichert. Diese Website setzt keine Cookies und nutzt keine Werbewerkzeuge. Um zu erfahren, welche Seiten Besuchern helfen, misst sie Besuche ohne Cookies (siehe „Messung der Website“); Schriften und Dateien kommen von unserem eigenen Server. Wie jeder Webserver protokolliert unserer jede Anfrage (IP-Adresse, Zeit, Seite und Browser), um die Website sicher zu betreiben.',
     measured: { heading: 'Messung der Website', text: 'Wir zählen Besuche mit Cloudflare Web Analytics, das keine Cookies setzt und Sie nicht identifiziert. Außerdem können wir mit Microsoft Clarity im cookiefreien Modus anonyme Heatmaps und Besuchsaufzeichnungen erstellen; alles, was Sie in Felder eingeben, bleibt verborgen. Beide arbeiten in unserem Auftrag und können Daten in den USA verarbeiten. Grundlage ist unser berechtigtes Interesse zu verstehen, welche Seiten Besuchern helfen (Art. 6 Abs. 1 lit. f DSGVO). Sie können jederzeit widersprechen, indem Sie uns schreiben, oder beides mit einem Inhaltsblocker verhindern.' },
     crmRecipient: 'Anfragen werden außerdem in unsere Kundenverwaltung bei HubSpot übernommen, das sie in unserem Auftrag verarbeitet.',
+    funnel: {
+      heading: 'Das kostenlose Projekt-Briefing',
+      text: 'Wenn Sie unser Projekt-Briefing anfordern, speichern wir Ihre E-Mail-Adresse, die Sprache der Seite und die Zeitpunkte von Anforderung und Bestätigung. Zuerst senden wir eine E-Mail zur Bestätigung der Adresse; erst nach Ihrer Bestätigung senden wir das Briefing und in der folgenden Woche zwei weitere E-Mails. Versendet werden sie über Resend, das sie in unserem Auftrag verarbeitet, möglicherweise in den USA. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit über den Abmeldelink in jeder E-Mail oder per Nachricht an uns widerrufen können; danach senden wir nichts mehr und löschen die Adresse innerhalb von 30 Tagen. Die Angabe „Wie haben Sie von uns erfahren?“ im Kontaktformular ist freiwillig und zeigt uns nur, welche Kanäle wirken.',
+    },
   },
 
   legal: {
