@@ -51,7 +51,8 @@
   align-self: start;
   padding: 4px 10px;
   border-radius: var(--r-pill);
-  background: var(--accent);
+  /* The bright gold, not the paper accent (#86621a): ink on it reads at 9 : 1. */
+  background: #d9a441;
   color: #0b0b0d;
   font-size: 12px;
   font-weight: 500;

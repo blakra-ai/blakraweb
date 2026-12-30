@@ -114,7 +114,8 @@
   --body: #0b0b0d;
   --panel: #121216;
   --porcelain: #ece9e2;
-  --grey: #8a8781;
+  /* #a9a59d, the phones' grey: #8a8781 read too dim in the dark bar's small capitals. */
+  --grey: #a9a59d;
   --hair: rgba(236, 233, 226, 0.12);
   --hair-2: rgba(236, 233, 226, 0.06);
   --ctrl: #6b6963;

@@ -234,6 +234,9 @@
 
 /* Over the porcelain screen (stations 02 and 08) the bar is light: ink text, ink hairline, ink controls. */
 .bar[data-surface='light'] {
+  /* Its secondary text: 65 % of the bar's text colour over its background, readable whichever way the
+     names resolve (on paper pages --porcelain is ink, so this bar is dark and #5f5c56 read 3.1 : 1). */
+  --grey: color-mix(in srgb, var(--body) 65%, var(--porcelain));
   background: var(--porcelain);
   color: var(--body);
   color-scheme: light;
@@ -242,7 +245,7 @@
   background: var(--hair-ink);
 }
 .bar[data-surface='light'] .nav {
-  color: var(--grey-on-light);
+  color: var(--grey);
 }
 .bar[data-surface='light'] .nav a:hover,
 .bar[data-surface='light'] .nav a[aria-current] {
@@ -263,7 +266,7 @@
   background: var(--body);
 }
 .bar[data-surface='light'] .lang button {
-  color: var(--grey-on-light);
+  color: var(--grey);
 }
 .bar[data-surface='light'] :focus-visible {
   outline-color: var(--body);

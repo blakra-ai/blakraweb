@@ -108,7 +108,8 @@
   place-items: center;
   height: 40px;
   border-radius: 999px;
-  background: var(--accent);
+  /* The bright gold with ink (9 : 1): the paper accent #86621a is too dark for ink. */
+  background: #d9a441;
   color: #0b0b0d;
   font-weight: 600;
   font-size: 12px;
