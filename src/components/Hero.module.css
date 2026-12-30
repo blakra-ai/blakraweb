@@ -303,6 +303,8 @@
   .actions :global(.pill) {
     background: #d9a441;
     border-color: #d9a441;
+    background-image: var(--gold-fill);
+    box-shadow: var(--gold-glow);
     color: #0b0b0d;
     min-height: 48px;
     padding-inline: 22px;

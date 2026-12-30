@@ -16,10 +16,10 @@ const { render, routes, llms, BASE, stripBase, withBase } = await import(pathToF
 
 // Preload the fonts that paint the first screen: Geist (swap, with a metric fallback) and Newsreader (optional): the site's only two families.
 const assets = await readdir(join(dist, 'assets'))
-const geist = assets.find((f) => f.startsWith('geist-latin-wght-normal') && f.endsWith('.woff2'))
+const geist = assets.find((f) => f.startsWith('instrument-sans-latin-wght-normal') && f.endsWith('.woff2'))
 if (!geist) throw new Error('prerender: Geist font asset not found in dist/assets')
 // The headline's italic ("gravity") is Newsreader: preloaded too, so the H1 never repaints late.
-const newsreader = assets.find((f) => f.startsWith('newsreader-latin-wght-italic') && f.endsWith('.woff2'))
+const newsreader = assets.find((f) => f.startsWith('instrument-serif-latin-400-italic') && f.endsWith('.woff2'))
 const fontPreload = [geist, newsreader].filter(Boolean).map((f) => `<link rel="preload" href="${BASE}assets/${f}" as="font" type="font/woff2" crossorigin>`)
 // The hero's phone still is the first screen's largest paint on phones: it starts with the HTML.
 const phoneStill = assets.find((f) => f.startsWith('hero-still-phone') && /\.(jpg|webp)$/.test(f))

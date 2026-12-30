@@ -1,28 +1,25 @@
-/* Fonts: two families, self-hosted, latin subset, both preloaded. Geist swaps in over a metric-matched
-   fallback (no shift); Newsreader is `optional`: not there at first paint, never swapped in later.
-   Geist 300 is the display voice, 400 the text and 500 with tabular figures the instrument readouts
-   (it replaced Geist Mono: two fonts at most); Newsreader italic only the guide's spoken lines. */
+/* Fonts (demo 2): two families, self-hosted, latin subset (covers en/de/fr/es), both preloaded, both OFL.
+   Instrument Sans (400 … 700, variable) is the display and text voice over a metric-matched fallback;
+   Instrument Serif italic the guide's spoken lines and the headline's human words (`optional`). */
 @font-face {
-  font-family: 'Geist';
-  src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Instrument Sans';
+  src: url('../assets/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
-/* Geist's metric twin: Arial sized to Geist's advance width and vertical metrics (measured in Chrome:
-   width ×1.0178, ascent 1.01 em, descent 0.30 em), so the swap moves nothing. */
 @font-face {
-  font-family: 'Geist Fallback';
+  font-family: 'Instrument Sans Fallback';
   src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue');
-  size-adjust: 101.8%;
-  ascent-override: 99.2%;
-  descent-override: 29.5%;
+  size-adjust: 101.7%;
+  ascent-override: 100%;
+  descent-override: 26%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Newsreader';
-  src: url('../assets/fonts/newsreader-latin-wght-italic.woff2') format('woff2');
-  font-weight: 200 800;
+  font-family: 'Instrument Serif';
+  src: url('../assets/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
   font-style: italic;
   font-display: optional;
 }
@@ -34,8 +31,11 @@
  * and never for a control on porcelain (1.86 : 1). Contrast table: storyboard.md "Accessibility".
  */
 :root {
-  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  /* Demo 2: the gold as metal, for the solid gold controls only: a lit top, the brand gold, a deeper foot (ink on its foot 6.9 : 1). */
+  --gold-fill: linear-gradient(180deg, #edc877 0%, #d9a441 52%, #c18c2c 100%);
+  --gold-glow: 0 1px 0 rgba(255, 236, 190, 0.55) inset, 0 6px 18px -8px rgba(217, 164, 65, 0.55);
+  --font-sans: 'Instrument Sans', 'Instrument Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-mono: var(--font-sans);
 
   /*
@@ -794,4 +794,11 @@ main > section {
   @keyframes m-hero-out {
     to { opacity: 0.15; }
   }
+}
+
+/* Demo 2: every solid gold control on a dark surface reads as one piece of gold metal. */
+.dark .pill[data-solid],
+.gold-fill {
+  background-image: var(--gold-fill);
+  box-shadow: var(--gold-glow);
 }
