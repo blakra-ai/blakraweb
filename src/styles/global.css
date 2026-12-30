@@ -772,11 +772,7 @@ main > section {
       animation: m-px-img linear both;
       animation-timeline: view();
     }
-    html.motion-on .m-hero-out {
-      animation: m-hero-out linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 80vh;
-    }
+
   }
   @keyframes m-px {
     from { translate: 0 22px; }
@@ -785,6 +781,14 @@ main > section {
   @keyframes m-px-img {
     from { translate: 0 12px; scale: 1.06; }
     to { translate: 0 -12px; scale: 1.06; }
+  }
+  /* Portrait only: on a short landscape window the words would fade before they are read. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    html.motion-on .m-hero-out {
+      animation: m-hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
   }
   @keyframes m-hero-out {
     to { opacity: 0.15; }

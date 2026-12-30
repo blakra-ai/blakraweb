@@ -18,7 +18,7 @@ import { canRunWorld } from './features/experience/capable'
  */
 
 const FLAG = 'blakra:loaded'
-const PHONE = '(max-width: 767px)'
+const PHONE = '(max-width: 767px) and (orientation: portrait)'
 const EXIT_MS = 780
 const EXIT_CALM_MS = 320
 /** After the exit, how long the page is left alone before the world's heavy work resumes. */
