@@ -115,9 +115,11 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // The owner's choice (2026-11-08): the system setting does not switch the world off; the on-page
+    // Motion switch does, and it is remembered.
     const sync = () => setSystemReduced(false)
     sync()
-    setUserOffState(readStoredOff() && false)
+    setUserOffState(readStoredOff())
     // Pins change the page height, so a linked section is scrolled to after they exist.
     if (location.hash) initialHashRef.current = location.hash
     // 'booted' tells the watchdog in index.html that the app runs (it keeps the motion layout).

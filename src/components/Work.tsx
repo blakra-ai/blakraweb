@@ -2,11 +2,11 @@ import { shotUrl, work } from '../content/work'
 import { useI18n } from '../i18n'
 import { pathFor, workPath } from '../routes'
 import { Section } from './Section'
+import { Proof } from './Proof'
 import { useSwipe } from '../mobile/swipe'
 import { SwipeControls } from '../mobile/SwipeControls'
 import s from './Work.module.css'
 
-const two = (n: number) => String(n).padStart(2, '0')
 
 /**
  * 09 Selected client work (run 2026-11-02-portfolio): a grid of project cards on the paper, each an
@@ -25,7 +25,7 @@ export function Work() {
       <div className={s.head}>
         <div className={s.headMain}>
           <p className="eyebrow mono">
-            {two(9)} / 10 &nbsp;·&nbsp; {w.eyebrow}
+            {w.eyebrow}
           </p>
           <h2 id="work-title" className={`h2 ${s.title}`} data-focus tabIndex={-1}>
             {w.title}
@@ -59,6 +59,7 @@ export function Work() {
         })}
       </ul>
       <SwipeControls swipe={swipe} />
+      <Proof />
       <div className={s.closing}>
         <p className={s.also}>{w.also}</p>
         <a className="pill" data-primary data-size="lg" href={`${pathFor('home', locale)}#contact`}>

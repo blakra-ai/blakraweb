@@ -16,7 +16,7 @@ export function Process() {
     <Section id="approach" beat="checklist" surface="body" station={7} className={`${s.work} ${s.processSection}`} aria-labelledby="process-title">
       <div className={s.processHead}>
         <p className="eyebrow mono">
-          {two(7)} / 10 &nbsp;·&nbsp; {t.process.eyebrow}
+          {t.process.eyebrow}
         </p>
         <h2 id="process-title" className={`h2 ${s.title}`} data-focus tabIndex={-1}>
           {t.process.title}

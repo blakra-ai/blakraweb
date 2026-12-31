@@ -18,7 +18,7 @@ import { canRunWorld } from './features/experience/capable'
  */
 
 const FLAG = 'blakra:loaded'
-const PHONE = '(max-width: 767px)'
+const PHONE = '(max-width: 767px) and (orientation: portrait)'
 const EXIT_MS = 780
 const EXIT_CALM_MS = 320
 /** After the exit, how long the page is left alone before the world's heavy work resumes. */
@@ -73,6 +73,8 @@ export function boot() {
   const phone = matchMedia(PHONE).matches
   const calm = html.classList.contains('motion-off')
   const exitMs = calm ? EXIT_CALM_MS : EXIT_MS
+  // The loader covers the world's start-up (GLB, shader compile): lifting earlier moves that work under
+  // the first scroll, which janks on phones (measured: p95 frame 50 ms → 83 ms with a 1.2 s cap).
   const cap = 3000
   // Desktop's world (her GLB and first frame) may need a little longer: lifting without it means a
   // handover from the still after the reveal, so the loader waits for it up to this hard cap.

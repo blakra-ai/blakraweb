@@ -50,7 +50,7 @@ function Orbit({ lit, settle, className }: { lit: readonly LayerId[] | null; set
 
 /**
  * The phone rings' settle, scrubbed by the scroll in every browser (Safari has no view timeline): `--settle`
- * runs 0 → 1 as the orbit rises from the bottom of the screen to its upper third; Stage.module.css turns it
+ * runs 0 → 1 as the orbit rises from low on the screen (85 %) to its upper third; Stage.module.css turns it
  * into each ring's scale and turn (transform and opacity only). Listens only while the orbit is near the screen.
  */
 function useSettle(on: boolean) {
@@ -64,7 +64,8 @@ function useSettle(on: boolean) {
       frame = 0
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      el.style.setProperty('--settle', clamp01((vh - r.top) / (0.75 * vh)).toFixed(3))
+      // From when the rings are well on screen (their top at 85 % of the height) to their upper third.
+      el.style.setProperty('--settle', clamp01((0.85 * vh - r.top) / (0.6 * vh)).toFixed(3))
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -140,16 +141,17 @@ function Held({ section, picked, pickedTag }: { section: RefObject<HTMLElement |
     }
     let top = 0
     let height = 1
-    let layersTop = 0
+    let layersHead = 0
     let pickerTop = 1
     let frame = 0
     const update = () => {
       frame = 0
       const y = window.scrollY
       const vh = window.innerHeight
-      // The rings form while "Seven layers" is being read: from its entrance until the picker's words are well in.
-      const from = layersTop - 0.6 * vh
-      const to = pickerTop - 0.3 * vh
+      // The rings form while "Seven layers" is being read: from the moment its heading stands at mid-screen
+      // (never while "Why one team" is still being read, even on a short screen) until the picker reaches the top.
+      const from = layersHead - 0.5 * vh
+      const to = Math.max(from + 0.8 * vh, pickerTop - 0.1 * vh)
       const b = LAYERS_N * clamp01((y - from) / Math.max(1, to - from))
       // What the world reads: its strips take the colour of the band forming now (World.tsx: hold / ORBIT_END).
       const formed = (b / LAYERS_N) * ORBIT_END
@@ -158,14 +160,15 @@ function Held({ section, picked, pickedTag }: { section: RefObject<HTMLElement |
       obs.handover = handoverAt(holdAt(y, top, height, vh))
       // One state update per 2 % of a band; React skips the same value.
       setBands(Math.round(b * 50) / 50)
-      setPhase(y < from ? 'why' : y < pickerTop - 0.25 * vh ? 'layers' : 'picker')
+      setPhase(y < from ? 'why' : y < to - 0.15 * vh ? 'layers' : 'picker')
     }
     const measure = () => {
       const r = el.getBoundingClientRect()
       top = r.top + window.scrollY
       height = r.height
       const at = (station: number) => (el.querySelector(`[data-station="${station}"]`)?.getBoundingClientRect().top ?? 0) + window.scrollY
-      layersTop = at(4)
+      const head = el.querySelector('[data-station="4"] h2')
+      layersHead = head ? head.getBoundingClientRect().top + window.scrollY : at(4)
       pickerTop = at(5)
       update()
     }
@@ -284,7 +287,7 @@ export function Stage() {
       <div className={s.words}>
         <div className={s.block} data-station={3}>
           <p className="eyebrow mono">
-            {two(3)} / 10 &nbsp;·&nbsp; {t.pulse.eyebrow}
+            {t.pulse.eyebrow}
           </p>
           <h2 className={`h2 ${s.h2}`}>{t.pulse.title}</h2>
           <p className={`d-only lede ${s.lede}`}>{t.pulse.body}</p>
@@ -312,9 +315,9 @@ export function Stage() {
             <p className={`m-only lede ${s.lede}`}>{t.pulse.bodyShort}</p>
           </div>
         </div>
-        <div className={`${s.block} ${s.layersBlock}`} data-station={4} data-m-surface="ink">
+        <div id="capabilities" className={`${s.block} ${s.layersBlock}`} data-station={4} data-m-surface="ink">
           <p className="eyebrow mono">
-            {two(4)} / 10 &nbsp;·&nbsp; {t.engine.eyebrow}
+            {t.engine.eyebrow}
           </p>
           <h2 id="stage-title" className={`h2 ${s.h2}`} data-focus tabIndex={-1}>
             {t.engine.title}
@@ -340,7 +343,6 @@ export function Stage() {
           <p className={`lede ${s.crown}`}>{t.engine.crownTitle}</p>
         </div>
         <div className={`${s.block} ${s.picker}`} data-station={5} id="pulse">
-          <p className="eyebrow mono">{two(5)} / 10</p>
           <h2 id="pulse-title" className={`h2 ${s.h2}`} data-focus tabIndex={-1}>
             {t.pulse.ask}
           </h2>

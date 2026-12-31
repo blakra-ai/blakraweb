@@ -5,6 +5,7 @@ import { Section } from '../components/Section'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import type { PageId } from '../routes'
 import { pathFor } from '../routes'
+import { crmHubspot, measured } from '../lib/flags'
 import { Closing, Ring, two } from './Inner'
 import i from './Inner.module.css'
 import z from './Sponsors.module.css'
@@ -198,6 +199,20 @@ function Item({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+/**
+ * The privacy sections as this build behaves: while the site is measured the first section says so
+ * and "Measuring the site" follows "Who receives it"; with the CRM on, that section names HubSpot.
+ */
+function privacySections(p: ReturnType<typeof useI18n>['t']['privacy']) {
+  const out = p.sections.map((sec, k) => {
+    if (k === 0 && measured) return { ...sec, text: p.collectMeasured }
+    if (k === 2 && crmHubspot) return { ...sec, text: `${sec.text} ${p.crmRecipient}` }
+    return sec
+  })
+  if (measured) out.splice(3, 0, p.measured)
+  return out
+}
+
 export function Privacy() {
   const { t } = useI18n()
   const p = t.privacy
@@ -210,7 +225,7 @@ export function Privacy() {
           <a href={`mailto:${company.email}`}>{company.email}</a>
         </p>
       </Item>
-      {p.sections.map((sec) => (
+      {privacySections(p).map((sec) => (
         <Item key={sec.heading} title={sec.heading}>
           <p>{sec.text}</p>
         </Item>

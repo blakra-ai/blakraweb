@@ -38,7 +38,7 @@ export function Window({ id, kind, still, stillPhone, stillAlt = '', ring, class
       <div className={s.still} data-still aria-hidden="true">
         {still && (
           <picture>
-            {stillPhone && <source media="(max-width: 767px)" srcSet={stillPhone} />}
+            {stillPhone && <source media="(max-width: 767px) and (orientation: portrait)" srcSet={stillPhone} />}
             <img src={still} alt={stillAlt} decoding="async" fetchPriority="low" className={s.stillImage} />
           </picture>
         )}

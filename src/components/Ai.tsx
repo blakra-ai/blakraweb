@@ -44,7 +44,7 @@ export function Ai() {
 
         <div className={s.head}>
           <p className="eyebrow mono">
-            {two(6)} / 10 &nbsp;·&nbsp; {a.eyebrow}
+            {a.eyebrow}
           </p>
           {/* Its length sets the size: the line count holds at three when a language runs longer. */}
           <h2 id="ai-title" className={`h1 ${s.title}`} style={{ '--chars': a.title.length } as CSSProperties} data-focus tabIndex={-1}>

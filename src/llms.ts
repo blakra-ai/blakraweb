@@ -26,6 +26,7 @@ export function renderLlms(t: Dict, full: boolean): string {
   p('## Pages')
   p(
     `- [Home](${u('/')}): ${t.meta.homeDescription}`,
+    `- [Services](${u(pathFor('services', 'en'))}): ${t.meta.servicesDescription}`,
     `- [About](${u(pathFor('about', 'en'))}): ${t.meta.aboutDescription}`,
     `- [Sponsors and buyers](${u(pathFor('investors', 'en'))}): ${t.meta.investorsDescription}`,
     `- [Privacy](${u(pathFor('privacy', 'en'))}): ${t.meta.privacyDescription}`,

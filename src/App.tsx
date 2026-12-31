@@ -11,10 +11,12 @@ import { Home } from './pages/Home'
 import { Investors, Legal, NotFound, Privacy } from './pages/Simple'
 import { WorkPage } from './pages/WorkPage'
 import { About } from './pages/About'
+import { Services } from './pages/Services'
 
 const pages: Record<PageId, { Page: (props: { slug: string }) => JSX.Element; world?: boolean }> = {
   // The home page is the Observatory: its world (src/features/observatory) mounts once behind it; the others are plain.
   home: { Page: Home, world: true },
+  services: { Page: Services },
   about: { Page: About },
   investors: { Page: Investors },
   privacy: { Page: Privacy },

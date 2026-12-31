@@ -143,20 +143,20 @@
   justify-content: flex-end;
   gap: 12px 28px;
 }
+/* A secondary audience's door: ghost, so the page keeps one filled action per surface ("Start a project"). */
 .cta {
   height: 52px;
   padding: 0 26px;
   gap: 10px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--body);
+  background: transparent;
+  border-color: var(--porcelain);
+  color: var(--porcelain);
   font-size: 0.9375rem;
   white-space: normal;
   text-align: center;
 }
 .cta:hover {
-  background: #e8b55a;
-  border-color: #e8b55a;
+  border-color: var(--accent);
 }
 .cta:focus-visible,
 .link:focus-visible {
@@ -302,8 +302,11 @@
   place-items: center;
   height: 40px;
   border-radius: 999px;
-  background: var(--accent);
+  /* The bright gold with ink (9 : 1): the paper accent #86621a is too dark for ink. */
+  background: #d9a441;
   color: #0b0b0d;
+  background-image: var(--gold-fill);
+  box-shadow: var(--gold-glow);
   font-weight: 600;
   font-size: 12px;
 }
@@ -452,6 +455,8 @@
     height: 48px;
     background: #d9a441;
     border-color: #d9a441;
+    background-image: var(--gold-fill);
+    box-shadow: var(--gold-glow);
     color: #0b0b0d;
   }
   .details {

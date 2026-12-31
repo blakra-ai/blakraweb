@@ -58,6 +58,10 @@
   margin-top: 36px;
 }
 .cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
   color: var(--grey);
   transition: color 0.2s var(--ease);
 }
@@ -109,7 +113,9 @@
   color: var(--grey);
 }
 
-@media (min-width: 768px) and (max-width: 899px) {
+/* A small landscape window (a split screen, a side pane, a small tablet on its side) takes the tablet hero:
+   the phone hero's full-width figure would fill its short screen before the words. */
+@media (min-width: 768px) and (max-width: 899px), (max-width: 767px) and (orientation: landscape) {
   .title {
     font-size: 5.6vw;
   }
@@ -127,7 +133,7 @@
 }
 
 /* Phone (m-01): one column; the words first, her line, then a lower third for her still and a 70 px ring. */
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait) {
   .window {
     --ring-x: 30%;
     --ring-y: 50%;
@@ -204,7 +210,7 @@
 .ripples {
   display: none;
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait) {
   .hero {
     padding-top: var(--header-h);
     background: #0b0b0d;
@@ -297,6 +303,8 @@
   .actions :global(.pill) {
     background: #d9a441;
     border-color: #d9a441;
+    background-image: var(--gold-fill);
+    box-shadow: var(--gold-glow);
     color: #0b0b0d;
     min-height: 48px;
     padding-inline: 22px;
@@ -314,7 +322,7 @@
     color: #a9a59d;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait) {
   :global(html:not(.motion-off)) .ripples circle {
     animation: m-suck 3.6s cubic-bezier(0.5, 0, 0.75, 0) infinite;
   }
@@ -331,7 +339,7 @@
 
 /* A phone running the world: her figure (drawn live under the words) fades into the ink above the
    eyebrow, as the still's band does, and the words sit on plain ink below it. */
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait) {
   :global(html.gl-live) .inner::before {
     content: '';
     position: absolute;
@@ -342,5 +350,40 @@
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(to bottom, rgba(11, 11, 13, 0) 0, rgba(11, 11, 13, 0.85) 120px, #0b0b0d 170px);
+  }
+}
+
+/* The small landscape window: the phone's world covers one screen (World.tsx), so the hero keeps to one
+   screen: the words and the call, without the tag, her line and the feet. */
+@media (max-width: 767px) and (orientation: landscape) {
+  .tag,
+  .voice,
+  .foot {
+    display: none;
+  }
+  .inner {
+    padding: 20px 28px;
+  }
+  .title {
+    font-size: min(5.6vw, 10svh);
+  }
+  .eyebrow {
+    margin-bottom: 18px;
+  }
+  .lede {
+    margin-top: 16px;
+  }
+  .actions {
+    margin-top: 20px;
+  }
+}
+/* A phone on its side (under 440 px tall): the headline and the call only. */
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 439px) {
+  .lede,
+  .eyebrow {
+    display: none;
+  }
+  .actions {
+    margin-top: 16px;
   }
 }

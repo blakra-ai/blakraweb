@@ -49,6 +49,14 @@ commission, partner, invest. In English, German, French and Spanish.
 - `prefers-reduced-motion` or the on-page switch (header on wide screens, footer everywhere) turns off Lenis, pinning, scrubbing and the shader drift.
 - The hero H1 is never hidden on load (it is the LCP element). It only drifts away on scroll.
 
+## Analytics, heatmaps, CRM and demo placeholders
+
+All off unless set at build time (src/lib/flags.ts, owner steps in src/content/FACTS.md, "Checklist additions"):
+`VITE_CF_BEACON_TOKEN` (Cloudflare Web Analytics), `VITE_CLARITY_ID` (Microsoft Clarity, cookie-free),
+`VITE_CRM=hubspot` (the contact server copies enquiries to HubSpot with `HUBSPOT_PORTAL_ID` and
+`HUBSPOT_FORM_GUID`). The privacy page changes with them. `VITE_DEMO_PLACEHOLDERS=1` is for demo builds
+only: marked slots where client quotes and team photos will go.
+
 ## Contact form: required before launch
 
 1. Open the Apps Script project behind the current form, replace its code with `server/contact.gs`, and set the script properties `SHEET_ID` (every enquiry is saved here first) and `NOTIFY_EMAIL` (emailed for the first 40 a day, so spam cannot burn the account's mail quota).

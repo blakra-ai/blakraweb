@@ -12,7 +12,9 @@
   gap: clamp(1rem, 2vw, 2rem);
   height: var(--header-h);
   padding: 0 var(--margin);
-  background: var(--body);
+  /* 99 % rather than solid: an opaque fixed bar over the world's canvas let Chrome's occlusion culling drop
+     the canvas's bottom 44 px, which cut the hero frame (and the facts line) short. 1 % is invisible. */
+  background: color-mix(in srgb, var(--body) 99%, transparent);
   color: var(--porcelain);
 }
 .bar::after {
@@ -55,6 +57,7 @@
 }
 .nav a {
   display: inline-block;
+  white-space: nowrap;
   padding: 0.5rem 0;
   transition: color 0.2s var(--ease);
 }
@@ -231,6 +234,9 @@
 
 /* Over the porcelain screen (stations 02 and 08) the bar is light: ink text, ink hairline, ink controls. */
 .bar[data-surface='light'] {
+  /* Its secondary text: 65 % of the bar's text colour over its background, readable whichever way the
+     names resolve (on paper pages --porcelain is ink, so this bar is dark and #5f5c56 read 3.1 : 1). */
+  --grey: color-mix(in srgb, var(--body) 65%, var(--porcelain));
   background: var(--porcelain);
   color: var(--body);
   color-scheme: light;
@@ -239,7 +245,7 @@
   background: var(--hair-ink);
 }
 .bar[data-surface='light'] .nav {
-  color: var(--grey-on-light);
+  color: var(--grey);
 }
 .bar[data-surface='light'] .nav a:hover,
 .bar[data-surface='light'] .nav a[aria-current] {
@@ -260,12 +266,19 @@
   background: var(--body);
 }
 .bar[data-surface='light'] .lang button {
-  color: var(--grey-on-light);
+  color: var(--grey);
 }
 .bar[data-surface='light'] :focus-visible {
   outline-color: var(--body);
 }
 
+/* Narrow desktops (1100–1439): six links in four languages need the room, so the motion switch
+   stays in the footer only (it is there on every page). */
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .toggle {
+    display: none;
+  }
+}
 /* Tablet (768–1100): the links go into the panel; the bar keeps the chip, the switch and the call to action. */
 @media (max-width: 1099px) {
   .nav {
@@ -301,33 +314,31 @@
   .motion {
     display: none;
   }
+  /* The chapter chip gives its room to the call to action; it stays for screen readers (aria-live). */
   .chip {
-    height: 30px;
-    max-width: 210px;
-    min-width: 0;
-    padding: 0 10px;
-    font-size: 0.6875rem;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
-    text-transform: uppercase;
   }
   .right {
     min-width: 0;
-  }
-  /* The chip carries the chapter now; the bar keeps the brand, the chip and the menu. */
-  .cta {
-    display: none;
   }
   .bar {
     transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
   }
   .cta {
-    height: 34px;
-    padding: 0 10px;
-    font-size: 0.75rem;
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.8125rem;
   }
   .burger {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
   }
 }
 @media (max-width: 359px) {

@@ -15,7 +15,7 @@ badge on any product marked `draft: true` in `shared.ts`.
 |---|---|---|---|
 | Legal entity, still missing: state of organization, entity (file) number, the manager or managing member who represents it; an EU representative (GDPR Art. 27) if one is needed; the hosting provider's name and address (France, LCEN) | Legal notice, Privacy | owner; a lawyer confirms which apply | Legal notice shows name, address, email and the contact form (phone removed by owner 2026-11-02) |
 | Server log retention: 14 days | Privacy | set it on the server (logrotate, see deploy/nginx.conf.example) and confirm | shown as written (default, 2026-10-27) |
-| The skin-analysis AI's product name and platforms | Products, Sponsors and buyers, structured data | LIOXSA, iOS, lioxsa.com (owner, 2026-11-02) | — |
+| The skin-analysis AI's product name and platforms | Products, Sponsors and buyers, structured data | LIOXSA, web (was iOS; owner, 2026-12-27), lioxsa.com (owner, 2026-11-02) | — |
 | What a party receives under NDA: live demo, architecture walkthrough, code review | Products lede (offered to a sponsor or buyer) and card, Sponsors and buyers, contact door | confirm all three exist (owner confirmed the product is working and ready) | shown as written (writer default, 2026-10-27) |
 | Enquiry retention: 12 months after the last exchange | Privacy | confirm the period | shown as written (default) |
 | Photos and LinkedIn for the three principals; BLAKRA's LinkedIn and GitHub | People, footer, structured data | owner sends the LinkedIn and GitHub links (promised 2026-11-08); add them to `company.social` | drawn portraits; Instagram, X, Facebook linked |
@@ -38,7 +38,7 @@ badge on any product marked `draft: true` in `shared.ts`.
 | Legal entity: BLAKRA LLC, 901 H St Ste 120, Sacramento, CA 95814-1817, USA | Footer, Legal notice, Privacy ("Who we are"), structured data | owner, 2026-10-27; phone removed from the site and the code 2026-11-02 | confirmed |
 | Founded in 2024 (footer years, structured data foundingDate) | Footer, structured data | owner, 2026-10-26 (the live site says 2024 in its timeline and 2019 in its structured data) | confirmed |
 | Social links: Instagram, X and Facebook, all `blakraai` | Footer, structured data (sameAs) | owner, 2026-11-08 (github.com/blakra is someone else's, checked 2026-10-27) | confirmed by owner |
-| Titles: Founder and Chief Technology Officer; Senior Full-Stack Engineer and Backend Lead; Head of Operations and Corporate Compliance, United States | People, structured data (founder) | live site team section | confirmed |
+| Titles: Founder and Chief Technology Officer; Senior Full-Stack Engineer and Backend Lead; Founder and Head of Operations (owner, 2026-12-27; was Head of Operations and Corporate Compliance) | People, structured data (founder) | live site team section; owner | confirmed |
 | Live-site figures (35+ engineers, 48+ clients, 22 countries, 99.97% uptime, years of experience) | not on this site | owner chose no headline stats | deliberately absent |
 | Start with one fixed-scope project; after launch, further work and support by agreement | How we work | owner, 2026-10-27 (support after launch: yes, by agreement) | confirmed |
 | We monitor, fix and improve systems after launch, under a written support agreement ("design, build and run") | Hero, meta, How we work | owner, 2026-10-27 | confirmed |
@@ -76,3 +76,17 @@ training bots included (owner goal: be found and cited).
 The film's old scene labels ("Store 04", "Line 3 · machine 4 stopped", the inbox messages) and its
 numbers ("65%", "12 stores", "25 drivers") are gone from the code. The drawn LIOXSA phone is a
 neutral recreation of the app's public look; it carries no claims and no user data.
+
+## Checklist additions (run 2026-12-25)
+
+Built from the owner's 15-point website checklist. Everything below is off until the owner supplies it,
+so a plain build is the site as before plus the Services page, the two-font type and the new footer.
+
+| Owner action | How | Until then |
+|---|---|---|
+| Client quotes (social proof) | Written permission from each client; add the exact words to `testimonials` in `shared.ts` | "What clients say" is not shown. A demo build (`VITE_DEMO_PLACEHOLDERS=1`) shows three marked empty slots |
+| Photos of the three principals | Send them; they replace the demo build's marked photo slots on People | People shows roles only |
+| Analytics: Cloudflare Web Analytics (free, no cookies) | Cloudflare dashboard → Web Analytics → add blakra.us → copy the token → build with `VITE_CF_BEACON_TOKEN=<token>` (repository variable in the Droplet workflow) and copy `deploy/blakra-headers.conf` to the server | no analytics; Privacy says so |
+| Heatmaps: Microsoft Clarity (free, run cookie-free) | clarity.microsoft.com → new project → copy the project id → build with `VITE_CLARITY_ID=<id>`; leave Clarity's masking on its default | no heatmaps |
+| CRM: HubSpot free CRM | Create a HubSpot form with the fields email, company and message; put `HUBSPOT_PORTAL_ID` and `HUBSPOT_FORM_GUID` in `/etc/blakra-contact.env` and build with `VITE_CRM=hubspot` | enquiries go to the inbox and messages.jsonl only |
+| Privacy text for analytics, heatmaps and the CRM | Shown automatically when the ids above are set (`privacy.collectMeasured`, `privacy.measured`, `privacy.crmRecipient`); a lawyer reviews it with the rest of the Privacy page | — |

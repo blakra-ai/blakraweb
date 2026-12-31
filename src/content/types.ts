@@ -44,13 +44,15 @@ export interface Dict {
     legalDescription: string
     aboutTitle: string
     aboutDescription: string
+    servicesTitle: string
+    servicesDescription: string
     notFoundTitle: string
     ogAlt: string
   }
   ui: {
     skip: string
     home: string
-    nav: { work: string; engine: string; products: string; people: string; about: string }
+    nav: { work: string; engine: string; products: string; people: string; services: string; about: string }
     /** The breadcrumb trail on inner pages: its landmark name and the first crumb. */
     crumbs: { label: string; home: string }
     cta: string
@@ -240,6 +242,35 @@ export interface Dict {
     legal: string
     /** Before the email link, for specialists who want to join a project. */
     join: string
+    /** The footer's link groups. */
+    explore: string
+    company: string
+    follow: string
+    /** The title over the Privacy and Legal notice links. */
+    legalGroup: string
+    backToTop: string
+  }
+  /**
+   * What clients say (in Selected client work). Shown only when src/content/shared.ts lists real,
+   * approved quotes, or as marked placeholders in a demo build (VITE_DEMO_PLACEHOLDERS=1).
+   */
+  proof: {
+    eyebrow: string
+    title: string
+    /** The badge on a placeholder card or photo slot in a demo build. */
+    placeholder: string
+    photo: string
+  }
+  /** The /services page: what we build, the layers it takes, how a project runs. */
+  services: {
+    eyebrow: string
+    title: string
+    lede: string
+    needsTitle: string
+    layersTitle: string
+    layersLede: string
+    processTitle: string
+    cta: string
   }
   investors: {
     eyebrow: string
@@ -266,6 +297,12 @@ export interface Dict {
     who: string
     sections: { heading: string; text: string }[]
     questions: string
+    /** Replaces the first section's text while the site is measured (VITE_CF_BEACON_TOKEN or VITE_CLARITY_ID set). */
+    collectMeasured: string
+    /** An extra section while the site is measured. */
+    measured: { heading: string; text: string }
+    /** Added to the "who receives it" section while enquiries are copied to the CRM (VITE_CRM=hubspot). */
+    crmRecipient: string
   }
   /** Provider identification; the facts themselves are in shared.ts (company). */
   legal: {

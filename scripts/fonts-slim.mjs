@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * Cuts the three self-hosted WOFF2s down to the weights the site's CSS uses, from the @fontsource files:
+ * Cuts the two self-hosted WOFF2s down to the weights the site's CSS uses, from the @fontsource files:
  * every glyph and OpenType feature of their latin subset stays, the unused part of the weight axis goes.
- * Newsreader italic is only ever set at 400, Geist Mono at 400 … 700, Geist at 300 … 700. A new weight in
+ * Newsreader italic is only ever set at 400, Geist at 300 … 700. A new weight in
  * the CSS means a new run with a wider range here. The @font-face blocks need no change.
  *
  *   npm i --no-save subset-font fontkit && node scripts/fonts-slim.mjs
@@ -16,7 +16,6 @@ const pkg = (name, file) => join('node_modules/@fontsource-variable', name, 'fil
 const fonts = [
   { src: pkg('newsreader', 'newsreader-latin-wght-italic.woff2'), out: 'newsreader-latin-wght-italic.woff2', wght: 400 },
   { src: pkg('geist', 'geist-latin-wght-normal.woff2'), out: 'geist-latin-wght-normal.woff2', wght: { min: 300, max: 700 } },
-  { src: pkg('geist-mono', 'geist-mono-latin-wght-normal.woff2'), out: 'geist-mono-latin-wght-normal.woff2', wght: { min: 400, max: 700 } },
 ]
 
 for (const { src, out, wght } of fonts) {

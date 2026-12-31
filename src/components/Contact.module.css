@@ -32,6 +32,8 @@
 }
 .voice :global(.voice) {
   text-wrap: pretty;
+  /* A halo of the window's ink: where her figure passes behind the line (short screens), it stays readable. */
+  text-shadow: 0 0 3px #0b0b0d, 0 0 10px #0b0b0d, 0 0 22px rgba(11, 11, 13, 0.9);
 }
 
 /* The panel and, under 1200 px, her line below it: over the window's left columns, level with its middle. */

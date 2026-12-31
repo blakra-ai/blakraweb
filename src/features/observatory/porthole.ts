@@ -26,7 +26,7 @@ export const PORTHOLE = {
   cornerVw: 0.09,
   cornerMax: 120,
   /** Its clearance from the viewport's right edge and from the words (the gutter is d + 2 gaps). */
-  gap: 24,
+  gap: 32,
   /** The corner's inset from the right and bottom edges. */
   inset: 20,
   /** The hero contracts into it over at least this much scroll. */

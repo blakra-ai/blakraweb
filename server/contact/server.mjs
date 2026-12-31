@@ -12,6 +12,11 @@
  *   CONTACT_TO       where messages go (default hello@blakra.us)
  *   CONTACT_FROM     the sender (default "BLAKRA website <onboarding@resend.dev>" until blakra.us is verified in Resend)
  *   CONTACT_DATA     folder for messages.jsonl (default /var/lib/blakra-contact)
+ *   HUBSPOT_PORTAL_ID, HUBSPOT_FORM_GUID
+ *                    optional, the free HubSpot CRM: each stored message is also sent to this HubSpot form
+ *                    (Forms API v3, no key needed), which creates or updates the contact. The form needs
+ *                    the fields email, company and message. Build the site with VITE_CRM=hubspot so the
+ *                    privacy page names HubSpot.
  *   PORT             default 8787
  */
 import { createServer } from 'node:http'
@@ -78,6 +83,29 @@ async function mail(m, env) {
   return res.ok
 }
 
+/** Copies a stored message into HubSpot (the free CRM), when its form is configured. */
+export async function toCrm(m, env) {
+  const portal = String(env.HUBSPOT_PORTAL_ID || '')
+  const form = String(env.HUBSPOT_FORM_GUID || '')
+  if (!/^\d+$/.test(portal) || !/^[0-9a-f-]{36}$/i.test(form)) return false
+  const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${form}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      submittedAt: String(Date.parse(m.time) || Date.now()),
+      fields: [
+        { objectTypeId: '0-1', name: 'email', value: m.email },
+        { objectTypeId: '0-1', name: 'company', value: m.org },
+        { objectTypeId: '0-1', name: 'message', value: `[${m.intent} · ${m.lang}] ${m.msg}` },
+      ],
+      context: { pageName: `blakra.us contact (${m.intent})` },
+    }),
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!res.ok) console.error(`hubspot ${res.status}: ${(await res.text()).slice(0, 300)}`)
+  return res.ok
+}
+
 export function start(env = process.env) {
   const dir = env.CONTACT_DATA || '/var/lib/blakra-contact'
   const allow = limiter()
@@ -115,6 +143,7 @@ export function start(env = process.env) {
       }
       // Stored: the message is safe, so the visitor sees success even if mail is down.
       mail(m, env).catch((e) => console.error('mail failed', e))
+      toCrm(m, env).catch((e) => console.error('crm failed', e))
       reply(res, 200, { ok: true })
     })
   })
